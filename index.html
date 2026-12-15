@@ -60,6 +60,9 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 #weapon{display:flex;gap:10px;justify-content:flex-end;align-items:center;font:800 22px "Barlow Condensed";margin-top:2px}
 #wicon{width:64px;height:40px;border:3px solid #000;border-radius:8px;background:rgba(0,0,0,.35);display:grid;place-items:center;font:800 13px "Barlow Condensed"}
 #money{font:400 40px Anton;color:var(--g);line-height:1.1;margin-top:2px}
+#gems{font:400 20px Anton;color:#7fd7ff;text-shadow:0 2px 3px #000a}
+body.phone #gems{font-size:14px}
+#profile{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(4,14,18,.86)}#profile .in{background:#0f2128;border:1px solid #2b4a52;border-radius:10px;padding:18px;width:min(520px,94vw);max-height:92vh;overflow:auto;color:#e8eef0;font:14px system-ui}#profile h2{margin:0 0 8px;font:400 28px Anton}#profile input,#profile textarea{width:100%;box-sizing:border-box;background:#06141a;color:#e8eef0;border:1px solid #2b4a52;border-radius:6px;padding:8px;font:12px monospace;margin:4px 0 8px}#profile textarea{height:70px}#profile button{margin:2px 4px 8px 0}#profile small{opacity:.75}
 #stars{font-size:34px;letter-spacing:2px;line-height:1;color:rgba(255,255,255,.25)}
 #stars b{color:#fff;font-weight:400}
 #stars.flash b{animation:fl .5s steps(2) infinite}
@@ -207,7 +210,7 @@ body.phone #roles .side{max-height:none}
 <canvas id="gl"></canvas>
 <div id="dmg"></div>
 <div id="hud">
-  <div id="tr" class="out"><div id="clock">12:00</div><div id="job"></div><div id="weapon"><span id="ammo"></span><div id="wicon">PĚSTI</div></div><div id="money">0 Kč</div><div id="stars"></div></div>
+  <div id="tr" class="out"><div id="clock">12:00</div><div id="job"></div><div id="weapon"><span id="ammo"></span><div id="wicon">PĚSTI</div></div><div id="money">0 Kč</div><div id="gems">💎 0</div><div id="stars"></div></div>
   <div id="mmw"><canvas id="mm" width="440" height="440"></canvas><div class="bar" id="hpb"><i></i></div><div class="bar" id="arb"><i></i></div></div>
   <div id="area" class="out"><div id="aname"></div><div id="street"></div></div>
   <div id="speed" class="out"><span id="kmh">0</span><small>km/h</small></div>
@@ -260,11 +263,22 @@ body.phone #roles .side{max-height:none}
   <textarea id="edCode" style="display:none" readonly></textarea>
 </div>
 <div id="fade"></div>
+<div id="profile"><div class="in">
+  <h2>👤 PROFIL A ULOŽENÍ</h2>
+  <div id="profInfo"></div>
+  <label>Přezdívka</label><input id="profNick" maxlength="16" placeholder="např. Pepa z Podharti">
+  <label>Tvůj kód uložení</label><textarea id="profCode" readonly placeholder="Kód se objeví, až budeš mít uloženou hru."></textarea>
+  <button id="profCopy" class="alt">ZKOPÍROVAT KÓD</button>
+  <div><small>Pošli si kód třeba do zprávy. Na jiném zařízení ho vlož sem dolů a pokračuješ tam, kde jsi skončil. Kód nikomu nedávej – kdo ho má, má tvoji hru.</small></div>
+  <label>Načíst hru z kódu</label><textarea id="profIn" placeholder="Vlož kód začínající DKNL1-"></textarea>
+  <button id="profLoad">NAČÍST</button><button id="profClose" class="alt">ZAVŘÍT</button>
+  <div id="profMsg" style="color:#7fd7ff;min-height:18px"></div>
+</div></div>
 <div id="start">
   <div class="in">
     <div id="logo">DKNL<span>CITY · DVŮR KRÁLOVÉ</span></div>
     <p>Město na Labi, safari za humny a policie, která nespí. Vyber si, kým budeš – žák ZŠ Podharť, taxikář, řidič autobusu, policista, záchranář, pivovarník, kurýr nebo zločinec. Ve všední dny tě čeká škola nebo práce, a kdo nechodí, má průšvih.</p>
-    <div class="btns"><button id="play">HRÁT</button><button id="newg" class="alt" style="display:none">NOVÁ HRA</button><button id="qual" class="alt">GRAFIKA: VYSOKÁ</button></div>
+    <div class="btns"><button id="play">HRÁT</button><button id="newg" class="alt" style="display:none">NOVÁ HRA</button><button id="qual" class="alt">GRAFIKA: VYSOKÁ</button><button id="prof" class="alt">👤 PROFIL / ULOŽENÍ</button></div>
     <div class="ctr">
       <div><span class="k">W A S D</span> pohyb / řízení</div><div><span class="k">MYŠ</span> rozhlížení, míření</div>
       <div><span class="k">F</span> nastoupit / vystoupit</div><div><span class="k">LMB</span> střelba / úder</div>
@@ -307,7 +321,7 @@ body.phone #roles .side{max-height:none}
   <div class="side">
     <h2>PAUZA</h2>
     <div id="stats"></div>
-    <div class="btns"><button id="resume">POKRAČOVAT</button><button id="pqual" class="alt">GRAFIKA</button><button id="prole" class="alt">ROLE A VZHLED</button><button id="pgig" class="alt">BRIGÁDY</button><button id="pzk" class="alt">ŽÁKOVSKÁ</button><button id="pcar" class="alt">MOJE AUTO</button><button id="pnet" class="alt">ONLINE HRA</button><button id="pedit" class="alt">ADMIN</button></div>
+    <div class="btns"><button id="resume">POKRAČOVAT</button><button id="pqual" class="alt">GRAFIKA</button><button id="prole" class="alt">ROLE A VZHLED</button><button id="pgig" class="alt">BRIGÁDY</button><button id="pskin" class="alt">SKINY 💎</button><button id="pzk" class="alt">ŽÁKOVSKÁ</button><button id="pcar" class="alt">MOJE AUTO</button><button id="pnet" class="alt">ONLINE HRA</button><button id="pedit" class="alt">ADMIN</button></div>
   </div>
 </div>
 <script src="lib/three.min.js"></script>
@@ -319,13 +333,13 @@ body.phone #roles .side{max-height:none}
 <script src="lib/UnrealBloomPass.js"></script>
 <script src="lib/Sky.js"></script>
 <script src="lib/BufferGeometryUtils.js"></script>
-<script src="js/mapdata.js?v=1797366214"></script>
-<script src="js/terrain.js?v=1797366214"></script>
-<script src="js/world.js?v=1797366214"></script>
-<script src="js/build.js?v=1797366214"></script>
-<script src="js/entities.js?v=1797366214"></script>
-<script src="js/audio.js?v=1797366214"></script>
-<script src="js/interiors.js?v=1797366214"></script>
-<script src="js/game.js?v=1797366214"></script>
+<script src="js/mapdata.js?v=1797368452"></script>
+<script src="js/terrain.js?v=1797368452"></script>
+<script src="js/world.js?v=1797368452"></script>
+<script src="js/build.js?v=1797368452"></script>
+<script src="js/entities.js?v=1797368452"></script>
+<script src="js/audio.js?v=1797368452"></script>
+<script src="js/interiors.js?v=1797368452"></script>
+<script src="js/game.js?v=1797368452"></script>
 </body>
 </html>
