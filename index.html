@@ -23,7 +23,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0c2a2e;color:#fff;fon
 body.touch.playing #touch{display:block}
 #tlook{position:absolute;left:38%;right:0;top:0;bottom:0;pointer-events:auto}
 #tstick{position:absolute;left:0;top:28%;width:38%;bottom:0;pointer-events:auto}
-#tbase{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:3px solid rgba(255,255,255,.45);background:rgba(0,0,0,.18);display:none}
+body.phone #tstick{top:18%;width:45%}
+#tbase{position:fixed;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:3px solid rgba(255,255,255,.45);background:rgba(0,0,0,.18);display:none;pointer-events:none;z-index:3}
+#tbase.rest{opacity:.55}
 #tknob{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid #000}
 .tb{position:absolute;pointer-events:auto;width:74px;height:74px;border-radius:50%;border:3px solid #000;background:rgba(20,24,28,.55);color:#fff;font:800 15px 'Barlow Condensed',Arial;display:grid;place-items:center;text-align:center;line-height:1.05;-webkit-tap-highlight-color:transparent}
 .tb.on,.tb:active{background:rgba(243,194,43,.85);color:#000}
@@ -317,13 +319,13 @@ body.phone #roles .side{max-height:none}
 <script src="lib/UnrealBloomPass.js"></script>
 <script src="lib/Sky.js"></script>
 <script src="lib/BufferGeometryUtils.js"></script>
-<script src="js/mapdata.js?v=1797365289"></script>
-<script src="js/terrain.js?v=1797365289"></script>
-<script src="js/world.js?v=1797365289"></script>
-<script src="js/build.js?v=1797365289"></script>
-<script src="js/entities.js?v=1797365289"></script>
-<script src="js/audio.js?v=1797365289"></script>
-<script src="js/interiors.js?v=1797365289"></script>
-<script src="js/game.js?v=1797365289"></script>
+<script src="js/mapdata.js?v=1797366214"></script>
+<script src="js/terrain.js?v=1797366214"></script>
+<script src="js/world.js?v=1797366214"></script>
+<script src="js/build.js?v=1797366214"></script>
+<script src="js/entities.js?v=1797366214"></script>
+<script src="js/audio.js?v=1797366214"></script>
+<script src="js/interiors.js?v=1797366214"></script>
+<script src="js/game.js?v=1797366214"></script>
 </body>
 </html>
