@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>DKNL City</title>
+<meta name="claude:search" content="3D akční hra v otevřeném městě v prohlížeči, postavená podle skutečné mapy Dvora Králové nad Labem (OpenStreetMap) – všechny ulice, budovy, obchody, školy a ZOO. Hráč chodí, krade a řídí auta, plní mise, utíká policii a sbírá zlaté lvy. Realistická 3D grafika s dnem a nocí, minimapou, rádiem a GPS. Open-world, akční hra, městský sandbox.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hlučná, hravá akční hra – plakát z ulic malého českého města
+   IDEA: herní HUD jako potisk z krabice hry: tučné kondenzované písmo, černé obrysy
+   PICTURE: živé 3D město za titulní obrazovkou (průlet nad náměstím a Labem)
+   COLOUR and TYPE: tmavě petrolejová + safari žlutá + signální červená; Anton + Barlow Condensed
+   LAYOUT: celoobrazovková hra; HUD v rozích, titul vlevo s ovládáním */
+:root{color-scheme:dark;--y:#f3c22b;--r:#e0412f;--g:#7ddc7a;--ink:#fff;--bg:#0c2a2e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#0c2a2e;color:#fff;font:16px/1.4 "Barlow Condensed",Arial,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;overscroll-behavior:none}
+#touch{position:fixed;inset:0;display:none;pointer-events:none;z-index:5}
+body.touch.playing #touch{display:block}
+#tlook{position:absolute;left:38%;right:0;top:0;bottom:0;pointer-events:auto}
+#tstick{position:absolute;left:0;top:28%;width:38%;bottom:0;pointer-events:auto}
+#tbase{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:3px solid rgba(255,255,255,.45);background:rgba(0,0,0,.18);display:none}
+#tknob{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid #000}
+.tb{position:absolute;pointer-events:auto;width:74px;height:74px;border-radius:50%;border:3px solid #000;background:rgba(20,24,28,.55);color:#fff;font:800 15px 'Barlow Condensed',Arial;display:grid;place-items:center;text-align:center;line-height:1.05;-webkit-tap-highlight-color:transparent}
+.tb.on,.tb:active{background:rgba(243,194,43,.85);color:#000}
+.tb.big{width:96px;height:96px;font-size:18px;background:rgba(224,65,47,.6)}
+.tb.sm{width:58px;height:58px;font-size:13px}
+body.touch #start .ctr{display:none}
+body.touch #hint kbd{display:none}
+#shop .side{max-width:560px}
+.shopit{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 14px;margin:6px 0;border:3px solid #000;border-radius:10px;background:rgba(255,255,255,.08);font:600 20px 'Barlow Condensed'}
+.shopit b{font:400 22px Anton;color:var(--g)}
+.shopit button{font-size:18px;padding:8px 16px}
+.shopit.no{opacity:.45}
+#mzoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px}
+#mzoom button{width:52px;height:52px;font-size:28px;padding:0}
+#mapwrap{position:relative}
+#editp{position:fixed;right:16px;top:150px;width:300px;z-index:8;display:none;background:rgba(6,20,22,.92);border:3px solid #000;border-radius:12px;padding:14px;font:600 17px 'Barlow Condensed'}
+#editp h3{margin:0 0 6px;font:400 26px Anton;color:var(--y)}
+#editp .row{margin:10px 0 4px;color:#9fb9b4;font-size:15px}
+#editp .sw{display:inline-block;width:34px;height:34px;border:3px solid #000;border-radius:7px;margin:2px;cursor:pointer}
+#editp .sw.on{outline:3px solid #fff}
+#editp button{font-size:16px;padding:7px 12px;margin:3px 3px 0 0}
+#editp button.on{background:#fff;color:#000}
+#editp .num{display:inline-block;min-width:40px;text-align:center;font:400 26px Anton}
+#editp textarea{width:100%;height:90px;font:12px monospace;background:#000;color:#9f9;border:2px solid #333;border-radius:6px}
+body.editing #cross{display:block!important;opacity:1!important}
+body.touch #editp{top:auto;bottom:12px;left:50%;transform:translateX(-50%);right:auto;width:min(560px,92vw);max-height:46vh;overflow:auto}
+canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+.out{text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 3px 0 #000}
+#hud{position:fixed;inset:0;pointer-events:none;display:none}
+#tr{position:absolute;top:14px;right:18px;text-align:right}
+#clock{font:800 26px "Barlow Condensed";letter-spacing:.5px}
+#weapon{display:flex;gap:10px;justify-content:flex-end;align-items:center;font:800 22px "Barlow Condensed";margin-top:2px}
+#wicon{width:64px;height:40px;border:3px solid #000;border-radius:8px;background:rgba(0,0,0,.35);display:grid;place-items:center;font:800 13px "Barlow Condensed"}
+#money{font:400 40px Anton;color:var(--g);line-height:1.1;margin-top:2px}
+#stars{font-size:34px;letter-spacing:2px;line-height:1;color:rgba(255,255,255,.25)}
+#stars b{color:#fff;font-weight:400}
+#stars.flash b{animation:fl .5s steps(2) infinite}
+@keyframes fl{50%{color:rgba(255,255,255,.2)}}
+#mmw{position:absolute;left:18px;bottom:18px;width:220px}
+#mm{width:220px;height:220px;border-radius:50%;border:4px solid #0b0b0b;box-shadow:0 0 0 2px rgba(255,255,255,.3);background:#334}
+.bar{height:9px;background:rgba(0,0,0,.6);border:2px solid #000;margin-top:5px;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%}
+#hpb i{background:#5bd46a}#arb i{background:#4aa3ff}
+#area{position:absolute;right:22px;bottom:26px;text-align:right;font:400 40px Anton;color:#fff;opacity:0;transition:opacity .6s}
+body.touch #area{right:auto;left:50%;transform:translateX(-50%);bottom:auto;top:96px;text-align:center;font-size:32px}
+#street{font:600 22px "Barlow Condensed";color:var(--y)}
+#speed{position:absolute;right:22px;bottom:110px;text-align:right;font:400 46px Anton;display:none}
+#speed small{font:600 18px "Barlow Condensed";display:block;color:#ddd}
+#obj{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);max-width:min(720px,80vw);text-align:center;font:600 24px "Barlow Condensed";color:#fff}
+#obj em{color:var(--y);font-style:normal}
+#timer{position:absolute;top:16px;left:50%;transform:translateX(-50%);font:400 38px Anton;display:none}
+body.touch #timer{top:96px;font-size:34px;text-shadow:0 2px 4px #000}
+#msg{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(60px,12vw,140px) Anton;color:var(--r);opacity:0;transition:opacity .4s;letter-spacing:2px}
+#msg.ok{color:var(--y)}
+#msg span{display:block;text-align:center}
+#msg small{display:block;font:600 30px "Barlow Condensed";color:#fff;letter-spacing:0}
+#toast{position:absolute;top:16px;left:18px;max-width:380px;background:rgba(0,0,0,.72);border-radius:6px;padding:12px 16px;font:600 19px/1.3 "Barlow Condensed";display:none}
+#toast b{color:var(--y);font-weight:800}
+#radio{position:absolute;top:70px;left:50%;transform:translateX(-50%);text-align:center;font:400 34px Anton;color:var(--y);opacity:0;transition:opacity .5s}
+#radio small{display:block;font:600 18px "Barlow Condensed";color:#fff}
+#cross{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;display:none}
+#cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 0 1px #000}
+#cross:before{left:10px;top:0;width:2px;height:22px}#cross:after{top:10px;left:0;height:2px;width:22px}
+#hint{position:absolute;left:50%;top:60%;transform:translateX(-50%);font:600 20px "Barlow Condensed";background:rgba(0,0,0,.6);padding:6px 12px;border-radius:4px;display:none}
+#hint kbd,.k{display:inline-block;min-width:24px;padding:1px 7px;border:2px solid #fff;border-radius:4px;font:800 16px "Barlow Condensed";text-align:center;margin:0 2px}
+#dmg{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 160px 40px rgba(200,0,0,.0);transition:box-shadow .3s}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .8s}
+/* title */
+#start{position:fixed;inset:0;display:flex;align-items:center;padding:max(4vw,20px);background:linear-gradient(90deg,rgba(6,26,30,.94) 0,rgba(6,26,30,.75) 38%,rgba(6,26,30,0) 70%)}
+#start .in{max-width:520px}
+#logo{font:400 clamp(84px,13vw,170px)/.82 Anton;color:var(--y);letter-spacing:1px;text-shadow:6px 6px 0 #000}
+#logo span{display:block;color:#fff;font-size:.34em;letter-spacing:3px;margin-top:10px;text-shadow:3px 3px 0 #000}
+#start p{font-size:19px;color:#d6e6e3;max-width:440px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+button{font:400 26px Anton;letter-spacing:1px;padding:12px 26px;border:3px solid #000;border-radius:6px;background:var(--y);color:#111;cursor:pointer;box-shadow:4px 4px 0 #000;min-height:44px}
+button.alt{background:#fff}
+button:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #000}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ctr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;font:500 17px "Barlow Condensed";color:#cfe0dc;background:rgba(0,0,0,.3);border-radius:8px;padding:12px 14px}
+.ctr div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note{font-size:14px;color:#9fb9b4;margin-top:12px}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:#0c2a2e;font:400 40px Anton;color:var(--y);z-index:9}
+#loading small{display:block;font:600 18px "Barlow Condensed";color:#cfe0dc;text-align:center}
+/* map + pause */
+.ov{position:fixed;inset:0;z-index:10;background:rgba(4,16,18,.9);display:none;align-items:center;justify-content:center;gap:28px;padding:20px;flex-wrap:wrap}
+#bigmap{width:min(86vh,62vw);height:min(86vh,62vw);border:4px solid #000;border-radius:6px;cursor:crosshair;background:#333}
+.side{max-width:300px;font-size:18px}
+.side h2{font:400 44px Anton;color:var(--y);margin:0 0 6px}
+.leg{display:flex;align-items:center;gap:8px;margin:4px 0}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid #000;flex:none}
+#pause .side{max-width:420px}
+#mapov .side{max-height:92vh;overflow:auto}
+#mapLeg{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.mleg{display:flex;align-items:center;gap:10px;text-align:left;font:600 18px 'Barlow Condensed',Arial;padding:6px 10px;width:100%}
+.mleg .dot{width:26px;height:26px;display:grid;place-items:center;font:800 15px 'Barlow Condensed',Arial}
+#roles .side{max-width:min(1100px,96vw);overflow:auto;max-height:96vh}
+#roles .btns{position:sticky;bottom:-20px;padding:10px 0 14px;background:rgba(4,16,18,.97);margin:0}
+#roleList{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:10px 0}
+.rc{border:3px solid #000;border-radius:12px;background:rgba(255,255,255,.08);padding:10px 12px;cursor:pointer;font-size:15px;line-height:1.25}
+.rc:hover,.rc.sel{background:rgba(243,194,43,.22);border-color:var(--y)}
+.rc b{color:#fff}
+.rc .rt{display:block;font:400 26px Anton;color:var(--y);margin-bottom:2px}
+.rc i{display:block;font-style:normal;color:#9fd8a8;font-weight:700;margin-top:6px}
+.rc.off{opacity:.4;pointer-events:none}
+#lookRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 4px}
+#lookRow button.sel{background:var(--y);color:#000}
+#quiz .side{max-width:620px}
+#quizQ{font:600 26px 'Barlow Condensed';margin:8px 0 14px}
+#quizA button{display:block;width:100%;text-align:left;margin:8px 0;font-size:22px}
+#job{font:700 17px 'Barlow Condensed';color:#9fe8b0;text-align:right;text-shadow:0 2px 3px #000;max-width:300px;line-height:1.15}
+#job b{color:#fff}
+.stat{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.15);padding:4px 0}
+@media(max-width:700px){#start{background:rgba(6,26,30,.9)}.ctr{grid-template-columns:minmax(0,1fr)}#mmw{width:150px}#mm{width:150px;height:150px}#money{font-size:30px}}
+
+/* ===== telefon ===== */
+#rotate{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0c2a2e;text-align:center;padding:24px;font:600 22px 'Barlow Condensed'}
+#rotate b{font:400 34px Anton;color:var(--y)}
+#rotate i{font-style:normal;font-size:64px;display:inline-block;animation:rot 1.6s ease-in-out infinite}
+@keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait){body.phone #rotate{display:flex}}
+body.phone .tb{width:54px;height:54px;font-size:12px;border-width:2px}
+body.phone .tb.big{width:70px;height:70px;font-size:14px}
+body.phone .tb.sm{width:42px;height:42px;font-size:10px}
+body.phone #tbFire{right:78px!important;bottom:12px!important}
+body.phone #tbJump{right:12px!important;bottom:16px!important}
+body.phone #tbAim{right:12px!important;bottom:80px!important}
+body.phone #tbTalk{right:84px!important;bottom:92px!important}
+body.phone #tbCar{right:158px!important;bottom:14px!important}
+body.phone #tbPause{left:calc(50% - 21px)!important;top:6px!important}
+body.phone #tbWeap{right:12px!important;top:auto!important;bottom:146px!important}
+body.phone #tbMap{left:calc(50% - 120px)!important;right:auto!important;top:6px!important}
+body.phone #tbRadio{left:calc(50% - 72px)!important;right:auto!important;top:6px!important}
+body.phone #tbHorn{left:calc(50% + 30px)!important;right:auto!important;top:6px!important}
+body.phone #tbCam{left:calc(50% + 78px)!important;right:auto!important;top:6px!important}
+body.phone #tbPhone{left:calc(50% + 126px)!important;right:auto!important;top:6px!important}
+body.phone #tbNitro{right:150px!important;top:auto!important;bottom:84px!important}
+body.phone #tbase{width:112px;height:112px;margin:-56px 0 0 -56px}
+body.phone #tknob{width:48px;height:48px;margin:-24px 0 0 -24px}
+body.phone #tr{top:6px;right:8px}
+body.phone #clock{font-size:17px}
+body.phone #job{font-size:12px;max-width:170px}
+body.phone #weapon{font-size:14px;gap:6px}
+body.phone #wicon{width:46px;height:28px;font-size:10px;border-width:2px}
+body.phone #money{font-size:24px}
+body.phone #stars{font-size:20px}
+body.phone #mmw{left:8px;bottom:8px;width:112px}
+body.phone #mm{width:112px;height:112px}
+body.phone .bar{height:6px;margin-top:3px}
+body.phone #area{top:54px;font-size:20px}
+body.phone #area #street{font-size:13px}
+body.phone #timer{top:54px;font-size:24px}
+body.phone #speed{right:auto;left:128px;bottom:8px;font-size:28px}
+body.phone #speed small{font-size:12px}
+body.phone #obj{bottom:auto;top:84px;font-size:15px;max-width:60vw;text-shadow:0 1px 3px #000}
+body.phone #radio{top:54px;font-size:22px}
+body.phone #radio small{font-size:13px}
+body.phone #toast{top:52px;left:8px;max-width:min(280px,38vw);padding:6px 9px;font-size:12px!important;line-height:1.25}
+body.phone #netBadge{top:auto!important;bottom:4px!important;margin-left:0!important;font-size:10px!important;padding:2px 7px!important;pointer-events:none;opacity:.8}
+body.phone #hint{font-size:14px;top:56%}
+body.phone .ov{padding:8px;gap:10px;align-items:flex-start;overflow:auto}
+body.phone .side{max-width:none;width:100%;font-size:15px}
+body.phone .side h2{font-size:28px}
+body.phone #pause .side,body.phone #shop .side{max-width:none;width:min(560px,100%)}
+body.phone .shopit{font-size:15px;padding:6px 10px;margin:4px 0}
+body.phone .shopit b{font-size:17px}
+body.phone .shopit button{font-size:14px;padding:6px 10px}
+body.phone button{font-size:15px;padding:8px 12px}
+body.phone #mapwrap{flex:0 0 auto}
+body.phone #bigmap{width:min(92vh,58vw);height:min(92vh,58vw)}
+body.phone #mapov .side{width:auto;flex:1 1 200px;max-height:92vh;overflow:auto}
+body.phone #start{padding:14px 18px;align-items:flex-start;overflow:auto}
+body.phone #logo{font-size:54px;line-height:.95}body.phone #logo span{font-size:15px}
+body.phone #start p{font-size:14px}
+body.phone #roles .side{max-height:none}
+</style>
+</head>
+<body>
+<div id="loading">NAČÍTÁM DVŮR KRÁLOVÉ…<small id="lmsg">stavím ulice a domy</small></div>
+<canvas id="gl"></canvas>
+<div id="dmg"></div>
+<div id="hud">
+  <div id="tr" class="out"><div id="clock">12:00</div><div id="job"></div><div id="weapon"><span id="ammo"></span><div id="wicon">PĚSTI</div></div><div id="money">0 Kč</div><div id="stars"></div></div>
+  <div id="mmw"><canvas id="mm" width="440" height="440"></canvas><div class="bar" id="hpb"><i></i></div><div class="bar" id="arb"><i></i></div></div>
+  <div id="area" class="out"><div id="aname"></div><div id="street"></div></div>
+  <div id="speed" class="out"><span id="kmh">0</span><small>km/h</small></div>
+  <div id="obj" class="out"></div>
+  <div id="timer" class="out"></div>
+  <div id="radio" class="out"><span id="rname"></span><small id="rsub"></small></div>
+  <div id="toast"></div>
+  <div id="cross"></div>
+  <div id="hint" class="out"></div>
+  <div id="msg" class="out"><span id="msgt"></span></div>
+</div>
+<div id="rotate"><i>📱</i><b>OTOČ TELEFON NA ŠÍŘKU</b><span>DKNL City se hraje s telefonem otočeným na šířku.</span></div>
+<div id="touch">
+  <div id="tlook"></div>
+  <div id="tstick"><div id="tbase"><div id="tknob"></div></div></div>
+  <div class="tb big" id="tbFire" style="right:118px;bottom:40px">STŘÍLET</div>
+  <div class="tb" id="tbAim" style="right:22px;bottom:150px">MÍŘIT</div>
+  <div class="tb" id="tbJump" style="right:22px;bottom:50px">SKOK</div>
+  <div class="tb" id="tbCar" style="right:230px;bottom:40px">AUTO</div>
+  <div class="tb" id="tbTalk" style="right:118px;bottom:150px">MLUVIT</div>
+  <div class="tb sm" id="tbWeap" style="right:22px;top:200px">ZBRAŇ</div>
+  <div class="tb sm" id="tbMap" style="right:22px;top:270px">MAPA</div>
+  <div class="tb sm" id="tbRadio" style="right:90px;top:270px">RÁDIO</div>
+  <div class="tb sm" id="tbNitro" style="right:158px;top:200px;display:none;background:rgba(31,107,255,.55)">NITRO</div>
+  <div class="tb sm" id="tbHorn" style="right:90px;top:200px">TÚÚ</div>
+  <div class="tb sm" id="tbCam" style="right:158px;top:270px">KAMERA</div>
+  <div class="tb sm" id="tbPhone" style="right:226px;top:270px">TEL</div>
+  <div class="tb sm" id="tbPause" style="left:calc(50% - 29px);top:12px">II</div>
+</div>
+<div id="shop" class="ov">
+  <div class="side">
+    <h2 id="shopTitle">PAŠERÁK</h2>
+    <p id="shopSub">„Nic jsi neviděl, jasný? Hotovost předem.“</p>
+    <div id="shopList"></div>
+    <div class="btns"><button id="shopClose">ODEJÍT</button></div>
+  </div>
+</div>
+<div id="editp">
+  <h3>EDITOR BUDOV</h3>
+  <div id="edName">Zamiř na budovu (křížek uprostřed) a ťukni na VYBRAT.</div>
+  <button id="edPick">VYBRAT BUDOVU (B)</button>
+  <div id="edCtl" style="display:none">
+    <div class="row">Počet pater</div><button id="edLm">−</button><span class="num" id="edL">1</span><button id="edLp">+</button>
+    <div class="row">Barva fasády</div><div id="edCol"></div>
+    <div class="row">Střecha</div><button data-r="0" class="edR">ROVNÁ</button><button data-r="1" class="edR">SEDLOVÁ</button><button data-r="2" class="edR">VALBOVÁ</button>
+    <div class="row">Barva střechy</div><div id="edRcol"></div>
+    <div style="margin-top:12px"><button id="edApply">ULOŽIT A PŘESTAVĚT</button><button id="edReset" class="alt">PŮVODNÍ</button></div>
+  </div>
+  <div style="margin-top:12px"><button id="edExport" class="alt">KÓD PRO CLAUDA</button><button id="edClose" class="alt">ZAVŘÍT</button></div>
+  <textarea id="edCode" style="display:none" readonly></textarea>
+</div>
+<div id="fade"></div>
+<div id="start">
+  <div class="in">
+    <div id="logo">DKNL<span>CITY · DVŮR KRÁLOVÉ</span></div>
+    <p>Město na Labi, safari za humny a policie, která nespí. Vyber si, kým budeš – žák ZŠ Podharť, taxikář, řidič autobusu, policista, záchranář, pivovarník, kurýr nebo zločinec. Ve všední dny tě čeká škola nebo práce, a kdo nechodí, má průšvih.</p>
+    <div class="btns"><button id="play">HRÁT</button><button id="newg" class="alt" style="display:none">NOVÁ HRA</button><button id="qual" class="alt">GRAFIKA: VYSOKÁ</button></div>
+    <div class="ctr">
+      <div><span class="k">W A S D</span> pohyb / řízení</div><div><span class="k">MYŠ</span> rozhlížení, míření</div>
+      <div><span class="k">F</span> nastoupit / vystoupit</div><div><span class="k">LMB</span> střelba / úder</div>
+      <div><span class="k">SHIFT</span> sprint</div><div><span class="k">MEZERNÍK</span> skok / ruční brzda</div>
+      <div><span class="k">1–5</span> / kolečko zbraně</div><div><span class="k">RMB</span> přesné míření</div>
+      <div><span class="k">M</span> mapa + GPS</div><div><span class="k">T</span> telefon</div><div><span class="k">Q</span> rádio v autě</div>
+      <div><span class="k">H</span> klakson</div><div><span class="k">C</span> kamera</div>
+      <div><span class="k">ESC</span> pauza</div><div><span class="k">E</span> rozhovor / mise</div>
+    </div>
+    <div class="note">Celé město Dvůr Králové nad Labem a okolí až po Vítěznou podle skutečné mapy – přes 8 700 budov, skutečné kopce, všechny ulice, obchody, školy i ZOO. Do budov se dá vejít (<b>E</b> u dveří). Mapová data © přispěvatelé OpenStreetMap (ODbL), výšková data: Terrain Tiles (Mapzen/AWS).</div>
+  </div>
+</div>
+<div id="mapov" class="ov">
+  <div id="mapwrap"><canvas id="bigmap" width="1024" height="1024"></canvas><div id="mzoom"><button id="mzin" class="alt">+</button><button id="mzout" class="alt">−</button><button id="mzclose">✕</button></div></div>
+  <div class="side">
+    <h2>MAPA</h2>
+    <p><b>KAM?</b> Ťukni na místo v seznamu (najde nejbližší) nebo na ikonku v mapě – GPS tě tam dovede <b style="color:#c89bff">fialovou čarou</b>. Mapu posuneš tažením, + / − přiblížíš.</p>
+    <div id="mapLeg"></div>
+    <p><span class="k">M</span> zavřít</p>
+  </div>
+</div>
+<div id="roles" class="ov">
+  <div class="side">
+    <h2 id="rolesTitle">KÝM BUDEŠ?</h2>
+    <p id="rolesSub">Vyber si roli. Ve všední dny (Po–Pá) máš povinnosti – žák musí do školy, ostatní do práce. Kdo nechodí, má průšvih. Zločinec žádné povinnosti nemá, ale nikdo mu nic neplatí.</p>
+    <div id="roleList"></div>
+    <div id="lookRow"><span>Vzhled:</span><button id="lkM" class="alt">KLUK / MUŽ</button><button id="lkF" class="alt">HOLKA / ŽENA</button><button id="lkR" class="alt">JINÝ VZHLED 🎲</button></div>
+    <div class="btns"><button id="roleOk">ZAČÍT</button><button id="roleCancel" class="alt">ZPĚT</button></div>
+  </div>
+</div>
+<div id="quiz" class="ov">
+  <div class="side">
+    <h2 id="quizH" style="font-size:30px">ZKOUŠENÍ</h2>
+    <div id="quizQ"></div>
+    <div id="quizA"></div>
+    <p class="note">Klávesy 1–3 nebo ťukni na odpověď.</p>
+  </div>
+</div>
+<div id="pause" class="ov">
+  <div class="side">
+    <h2>PAUZA</h2>
+    <div id="stats"></div>
+    <div class="btns"><button id="resume">POKRAČOVAT</button><button id="pqual" class="alt">GRAFIKA</button><button id="prole" class="alt">ROLE A VZHLED</button><button id="pgig" class="alt">BRIGÁDY</button><button id="pzk" class="alt">ŽÁKOVSKÁ</button><button id="pcar" class="alt">MOJE AUTO</button><button id="pnet" class="alt">ONLINE HRA</button><button id="pedit" class="alt">UPRAVIT BUDOVY</button></div>
+  </div>
+</div>
+<script src="lib/three.min.js"></script>
+<script src="lib/CopyShader.js"></script>
+<script src="lib/LuminosityHighPassShader.js"></script>
+<script src="lib/EffectComposer.js"></script>
+<script src="lib/RenderPass.js"></script>
+<script src="lib/ShaderPass.js"></script>
+<script src="lib/UnrealBloomPass.js"></script>
+<script src="lib/Sky.js"></script>
+<script src="lib/BufferGeometryUtils.js"></script>
+<script src="js/mapdata.js"></script>
+<script src="js/terrain.js"></script>
+<script src="js/world.js"></script>
+<script src="js/build.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/interiors.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
