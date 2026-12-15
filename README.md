@@ -8,5 +8,6 @@ Otevřená 3D hra v prohlížeči z Dvora Králové nad Labem. Mapa je postaven�
 - Na iPadu a mobilu: dotykové ovládání (mobil na šířku).
 
 Mapová data © přispěvatelé OpenStreetMap (ODbL).
+3D modely postav: Quaternius, licence CC0.
 
 © 2026 dfgfsfs. Všechna práva vyhrazena. Kopírování a další šíření bez svolení autora je zakázáno, podrobnosti v souboru LICENSE.
