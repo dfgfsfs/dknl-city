@@ -9,5 +9,8 @@ Otevřená 3D hra v prohlížeči z Dvora Králové nad Labem. Mapa je postaven�
 
 Mapová data © přispěvatelé OpenStreetMap (ODbL).
 3D modely postav: Quaternius, licence CC0.
+Textury: ambientCG, licence CC0. Knihovny: three.js a PeerJS, licence MIT.
+
+**Neoficiální hra od fanouška.** Není spojená s městem Dvůr Králové nad Labem, ZOO ani s žádnou firmou. Postavy, příběh, obchody, banky a značky aut jsou vymyšlené, podobnost se skutečnými lidmi nebo firmami je náhodná.
 
 © 2026 dfgfsfs. Všechna práva vyhrazena. Kopírování a další šíření bez svolení autora je zakázáno, podrobnosti v souboru LICENSE.
