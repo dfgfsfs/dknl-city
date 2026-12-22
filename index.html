@@ -94,7 +94,7 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 #money{font:400 40px Anton;color:var(--g);line-height:1.1;margin-top:2px}
 #gems{font:400 20px Anton;color:#7fd7ff;text-shadow:0 2px 3px #000a}
 body.phone #gems{font-size:14px}
-#profile,.profov{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(4,14,18,.86)}#profile .in,.profov .in{background:#0f2128;border:1px solid #2b4a52;border-radius:10px;padding:18px;width:min(520px,94vw);max-height:92vh;overflow:auto;color:#e8eef0;font:14px system-ui}#profile h2,.profov h2{margin:0 0 8px;font:400 28px Anton}#profile input,#profile textarea,.profov input{width:100%;box-sizing:border-box;background:#06141a;color:#e8eef0;border:1px solid #2b4a52;border-radius:6px;padding:8px;font:12px monospace;margin:4px 0 8px}#profile textarea{height:70px}#profile button,.profov button{margin:2px 4px 8px 0}#profile small,.profov small{opacity:.75}
+#profile h3{margin:12px 0 4px;font:600 16px system-ui}#profile summary{cursor:pointer;margin:8px 0;padding:6px 0}.xfrow{display:flex;gap:8px;align-items:center}#profile #xfIn{flex:1;min-width:0;font:700 22px monospace;letter-spacing:4px;text-transform:uppercase;text-align:center}#profile .xfcode{font:700 40px monospace;letter-spacing:8px;color:#ffd54a;text-align:center;margin:6px 0;user-select:all}.xfask{border:1px solid #ffd54a;border-radius:8px;padding:10px;margin:8px 0;line-height:1.6}#profile button:disabled{opacity:.5}#profile,.profov{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(4,14,18,.86)}#profile .in,.profov .in{background:#0f2128;border:1px solid #2b4a52;border-radius:10px;padding:18px;width:min(520px,94vw);max-height:92vh;overflow:auto;color:#e8eef0;font:14px system-ui}#profile h2,.profov h2{margin:0 0 8px;font:400 28px Anton}#profile input,#profile textarea,.profov input{width:100%;box-sizing:border-box;background:#06141a;color:#e8eef0;border:1px solid #2b4a52;border-radius:6px;padding:8px;font:12px monospace;margin:4px 0 8px}#profile textarea{height:70px}#profile button,.profov button{margin:2px 4px 8px 0}#profile small,.profov small{opacity:.75}
 #stars{font-size:34px;letter-spacing:2px;line-height:1;color:rgba(255,255,255,.25)}
 #stars b{color:#fff;font-weight:400}
 #stars.flash b{animation:fl .5s steps(2) infinite}
@@ -320,12 +320,21 @@ body.phone #roles .side{max-height:96dvh}
   <h2>👤 PROFIL A ULOŽENÍ</h2>
   <div id="profInfo"></div>
   <label>Přezdívka</label><input id="profNick" maxlength="16" placeholder="např. Pepa z Podharti">
+  <h3>📲 Přenést na jiné zařízení</h3>
+  <div><small>Obě zařízení musí být zapnutá a na internetu. Kód nikomu neposílej: kdo ho má, může si tvoji hru zkopírovat.</small></div>
+  <button id="xfSend">UKÁZAT KÓD</button><div id="xfOut"></div>
+  <div class="xfrow"><input id="xfIn" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KÓD" aria-label="Kód z druhého zařízení"><button id="xfGo">PŘENÉST SEM</button></div>
+  <h3>💾 Záloha do souboru</h3>
+  <button id="profFile" class="alt">STÁHNOUT ZÁLOHU</button><button id="profFileIn" class="alt">NAHRÁT ZÁLOHU</button><input id="profPick" type="file" accept=".txt,text/plain" style="display:none">
+  <button id="profBack" class="alt">VRÁTIT PŘEDCHOZÍ HRU</button>
+  <details><summary>Dlouhý kód (bez internetu)</summary>
   <label>Tvůj kód uložení</label><textarea id="profCode" readonly placeholder="Kód se objeví, až budeš mít uloženou hru."></textarea>
   <button id="profCopy" class="alt">ZKOPÍROVAT KÓD</button>
-  <div><small>Pošli si kód třeba do zprávy. Na jiném zařízení ho vlož sem dolů a pokračuješ tam, kde jsi skončil. Kód nikomu nedávej – kdo ho má, má tvoji hru.</small></div>
   <label>Načíst hru z kódu</label><textarea id="profIn" placeholder="Vlož kód začínající DKNL1-"></textarea>
-  <button id="profLoad">NAČÍST</button><button id="profClose" class="alt">ZAVŘÍT</button>
+  <button id="profLoad" class="alt">NAČÍST</button></details>
+  <div id="profAsk"></div>
   <div id="profMsg" style="color:#7fd7ff;min-height:18px"></div>
+  <button id="profClose" class="alt">ZAVŘÍT</button>
 </div></div>
 <div id="start">
   <div class="in">
@@ -387,15 +396,15 @@ body.phone #roles .side{max-height:96dvh}
 <script src="lib/ShaderPass.js"></script>
 <script src="lib/UnrealBloomPass.js"></script>
 <script src="lib/BufferGeometryUtils.js"></script>
-<script src="js/mapdata.js?v=202612222213"></script>
-<script src="js/terrain.js?v=202612222213"></script>
-<script src="js/addr.js?v=202612222213"></script>
-<script src="js/world.js?v=202612222213"></script>
-<script src="js/phototex.js?v=202612222213"></script>
-<script src="js/build.js?v=202612222213"></script>
-<script src="js/entities.js?v=202612222213"></script>
-<script src="js/audio.js?v=202612222213"></script>
-<script src="js/interiors.js?v=202612222213"></script>
-<script src="js/game.js?v=202612222213"></script>
+<script src="js/mapdata.js?v=202612222230"></script>
+<script src="js/terrain.js?v=202612222230"></script>
+<script src="js/addr.js?v=202612222230"></script>
+<script src="js/world.js?v=202612222230"></script>
+<script src="js/phototex.js?v=202612222230"></script>
+<script src="js/build.js?v=202612222230"></script>
+<script src="js/entities.js?v=202612222230"></script>
+<script src="js/audio.js?v=202612222230"></script>
+<script src="js/interiors.js?v=202612222230"></script>
+<script src="js/game.js?v=202612222230"></script>
 </body>
 </html>
