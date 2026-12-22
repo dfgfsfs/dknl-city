@@ -113,12 +113,15 @@ body.touch #timer{top:96px;font-size:34px;text-shadow:0 2px 4px #000}
 /* title */
 #start{position:fixed;inset:0;display:flex;align-items:center;padding:max(4vw,20px);background:linear-gradient(90deg,rgba(6,26,30,.94) 0,rgba(6,26,30,.75) 38%,rgba(6,26,30,0) 70%)}
 #start .in{max-width:520px}
+#start{overflow:auto}#start .in{margin:auto 0}
+@media(max-height:1150px){body:not(.phone) #start{padding:20px max(4vw,20px)}body:not(.phone) #start .in{max-width:600px}body:not(.phone) #start #logo{font-size:clamp(70px,13vh,120px)}body:not(.phone) #start button{font-size:20px;padding:8px 16px}body:not(.phone) #start .btns{margin:14px 0;gap:10px}body:not(.phone) #start p{font-size:17px;max-width:540px;margin:12px 0}}
 #logo{font:400 clamp(84px,13vw,170px)/.82 Anton;color:var(--y);letter-spacing:1px;text-shadow:6px 6px 0 #000}
 #logo span{display:block;color:#fff;font-size:.34em;letter-spacing:3px;margin-top:10px;text-shadow:3px 3px 0 #000}
 #start p{font-size:19px;color:#d6e6e3;max-width:440px}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
 button{font:400 26px Anton;letter-spacing:1px;padding:12px 26px;border:3px solid #000;border-radius:6px;background:var(--y);color:#111;cursor:pointer;box-shadow:4px 4px 0 #000;min-height:44px}
 button.alt{background:#fff}
+button.dc{background:#5865f2;color:#fff}
 button:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #000}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .ctr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;font:500 17px "Barlow Condensed";color:#cfe0dc;background:rgba(0,0,0,.3);border-radius:8px;padding:12px 14px}
@@ -299,7 +302,7 @@ body.phone #roles .side{max-height:96dvh}
   <div class="in">
     <h1 id="logo" style="margin:0;font-weight:400">DKNL<span>CITY · DVŮR KRÁLOVÉ</span></h1>
     <p>Město na Labi, safari za humny a policie, která nespí. Vyber si, kým budeš – žák (vybereš si školu), taxikář, řidič autobusu, policista, záchranář, pivovarník, kurýr nebo zločinec. Ve všední dny tě čeká škola nebo práce, a kdo nechodí, má průšvih.</p>
-    <div class="btns"><button id="play">HRÁT</button><button id="newg" class="alt" style="display:none">NOVÁ HRA</button><button id="qual" class="alt">GRAFIKA: VYSOKÁ</button><button id="prof" class="alt">👤 PROFIL / ULOŽENÍ</button></div>
+    <div class="btns"><button id="play">HRÁT</button><button id="newg" class="alt" style="display:none">NOVÁ HRA</button><button id="qual" class="alt">GRAFIKA: VYSOKÁ</button><button id="prof" class="alt">👤 PROFIL / ULOŽENÍ</button><button id="dcBtn" class="dc" title="Otevře Discord server DKNL City (Discord je od 13 let)">💬 PŘIPOJIT K DISCORDU</button></div>
     <div class="ctr">
       <div><span class="k">W A S D</span> pohyb / řízení</div><div><span class="k">MYŠ</span> rozhlížení, míření</div>
       <div><span class="k">F</span> nastoupit / vystoupit</div><div><span class="k">LMB</span> střelba / úder</div>
@@ -342,7 +345,7 @@ body.phone #roles .side{max-height:96dvh}
   <div class="side">
     <h2>PAUZA</h2>
     <div id="stats"></div>
-    <div class="btns"><button id="resume">POKRAČOVAT</button><button id="pqual" class="alt">GRAFIKA</button><button id="prole" class="alt">ROLE A VZHLED</button><button id="pgig" class="alt">BRIGÁDY</button><button id="pskin" class="alt">SKINY 💎</button><button id="pzk" class="alt">ŽÁKOVSKÁ</button><button id="pcar" class="alt">MOJE AUTO</button><button id="pnet" class="alt">ONLINE HRA</button><button id="pedit" class="alt">ADMIN</button></div>
+    <div class="btns"><button id="resume">POKRAČOVAT</button><button id="pqual" class="alt">GRAFIKA</button><button id="prole" class="alt">ROLE A VZHLED</button><button id="pgig" class="alt">BRIGÁDY</button><button id="pskin" class="alt">SKINY 💎</button><button id="pzk" class="alt">ŽÁKOVSKÁ</button><button id="pcar" class="alt">MOJE AUTO</button><button id="pnet" class="alt">ONLINE HRA</button><button id="pdc" class="dc" title="Otevře Discord server DKNL City (Discord je od 13 let)">💬 DISCORD</button><button id="pedit" class="alt">ADMIN</button></div>
   </div>
 </div>
 <script src="lib/three.min.js"></script>
@@ -356,15 +359,15 @@ body.phone #roles .side{max-height:96dvh}
 <script src="lib/UnrealBloomPass.js"></script>
 <script src="lib/Sky.js"></script>
 <script src="lib/BufferGeometryUtils.js"></script>
-<script src="js/mapdata.js?v=202612220653"></script>
-<script src="js/terrain.js?v=202612220653"></script>
-<script src="js/addr.js?v=202612220653"></script>
-<script src="js/world.js?v=202612220653"></script>
-<script src="js/phototex.js?v=202612220653"></script>
-<script src="js/build.js?v=202612220653"></script>
-<script src="js/entities.js?v=202612220653"></script>
-<script src="js/audio.js?v=202612220653"></script>
-<script src="js/interiors.js?v=202612220653"></script>
-<script src="js/game.js?v=202612220653"></script>
+<script src="js/mapdata.js?v=202612220729"></script>
+<script src="js/terrain.js?v=202612220729"></script>
+<script src="js/addr.js?v=202612220729"></script>
+<script src="js/world.js?v=202612220729"></script>
+<script src="js/phototex.js?v=202612220729"></script>
+<script src="js/build.js?v=202612220729"></script>
+<script src="js/entities.js?v=202612220729"></script>
+<script src="js/audio.js?v=202612220729"></script>
+<script src="js/interiors.js?v=202612220729"></script>
+<script src="js/game.js?v=202612220729"></script>
 </body>
 </html>
