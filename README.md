@@ -1,6 +1,6 @@
-# DKNL City
+# DKNL – DKNL City
 
-Otevřená 3D hra v prohlížeči z Dvora Králové nad Labem. Mapa je postavená ze skutečných dat OpenStreetMap.
+**DKNL** (DKNL City) je otevřená 3D hra v prohlížeči z Dvora Králové nad Labem. Mapa je postavená ze skutečných dat OpenStreetMap.
 
 **Hrát:** https://dfgfsfs.github.io/dknl-city/
 
