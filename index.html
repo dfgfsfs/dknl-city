@@ -239,9 +239,9 @@ body.phone #roles .side{max-height:96dvh}
 #fotoDrag,#fotoTint,#fotoFlash{position:absolute;inset:0}#fotoDrag{touch-action:none;cursor:grab}#fotoTint,#fotoFlash{pointer-events:none}#fotoFlash{background:#fff;opacity:0}
 #fotoBar{position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 max(10px,env(safe-area-inset-left))}
 #fotoBar button{font:700 15px 'Barlow Condensed',sans-serif;color:#fff;background:rgba(15,16,18,.82);border:2px solid #000;border-radius:10px;padding:10px 13px;min-height:44px;min-width:44px;cursor:pointer}#fotoBar #fotoSave{background:#f3c22b;color:#111}#fotoBar #fotoEnd{background:#d8362a}
-#fotoMsg{position:absolute;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:rgba(15,16,18,.85);color:#fff;font:600 16px 'Barlow Condensed',sans-serif;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .3s;pointer-events:none}
+#fotoTask{position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:92vw;background:rgba(15,16,18,.8);color:#fff;font:600 15px 'Barlow Condensed',sans-serif;padding:6px 12px;border-radius:8px;pointer-events:none;text-align:center}#fotoTask.ok{background:rgba(24,110,50,.9)}#fotoMsg{text-align:center;position:absolute;top:calc(max(14px,env(safe-area-inset-top)) + 42px);left:50%;transform:translateX(-50%);background:rgba(15,16,18,.85);color:#fff;font:600 16px 'Barlow Condensed',sans-serif;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .3s;pointer-events:none}
 </style>
-<div id="foto"><div id="fotoTint"></div><div id="fotoDrag"></div><div id="fotoFlash"></div><div id="fotoMsg"></div><div id="fotoBar"><button id="fotoPose"></button><button id="fotoFil"></button><button id="fotoOut" aria-label="Oddálit">➖</button><button id="fotoIn" aria-label="Přiblížit">➕</button><button id="fotoSave">📸 VYFOTIT</button><button id="fotoEnd">✕ ZPĚT</button></div></div>
+<div id="foto"><div id="fotoTint"></div><div id="fotoDrag"></div><div id="fotoFlash"></div><div id="fotoTask"></div><div id="fotoMsg"></div><div id="fotoBar"><button id="fotoPose"></button><button id="fotoFil"></button><button id="fotoOut" aria-label="Oddálit">➖</button><button id="fotoIn" aria-label="Přiblížit">➕</button><button id="fotoSave">📸 VYFOTIT</button><button id="fotoEnd">✕ ZPĚT</button></div></div>
 <div id="hud">
   <div id="tr" class="out"><div id="clock">12:00</div><div id="job"></div><div id="weapon"><span id="ammo"></span><div id="wicon">PĚSTI</div></div><div id="money">0 Kč</div><div id="gems">💎 0</div><div id="stars"></div></div>
   <div id="mmw"><canvas id="mm" width="440" height="440"></canvas><div class="bar" id="hpb"><i></i></div><div class="bar" id="arb"><i></i></div></div>
@@ -369,15 +369,15 @@ body.phone #roles .side{max-height:96dvh}
 <script src="lib/UnrealBloomPass.js"></script>
 <script src="lib/Sky.js"></script>
 <script src="lib/BufferGeometryUtils.js"></script>
-<script src="js/mapdata.js?v=202612221005"></script>
-<script src="js/terrain.js?v=202612221005"></script>
-<script src="js/addr.js?v=202612221005"></script>
-<script src="js/world.js?v=202612221005"></script>
-<script src="js/phototex.js?v=202612221005"></script>
-<script src="js/build.js?v=202612221005"></script>
-<script src="js/entities.js?v=202612221005"></script>
-<script src="js/audio.js?v=202612221005"></script>
-<script src="js/interiors.js?v=202612221005"></script>
-<script src="js/game.js?v=202612221005"></script>
+<script src="js/mapdata.js?v=202612221019"></script>
+<script src="js/terrain.js?v=202612221019"></script>
+<script src="js/addr.js?v=202612221019"></script>
+<script src="js/world.js?v=202612221019"></script>
+<script src="js/phototex.js?v=202612221019"></script>
+<script src="js/build.js?v=202612221019"></script>
+<script src="js/entities.js?v=202612221019"></script>
+<script src="js/audio.js?v=202612221019"></script>
+<script src="js/interiors.js?v=202612221019"></script>
+<script src="js/game.js?v=202612221019"></script>
 </body>
 </html>
