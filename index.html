@@ -11,7 +11,10 @@
 <meta name="author" content="Josef Hrubý">
 <link rel="canonical" href="https://dfgfsfs.github.io/dknl-city/">
 <link rel="icon" type="image/png" href="ikona.png">
-<link rel="apple-touch-icon" href="ikona.png">
+<link rel="apple-touch-icon" href="ikona-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d111c">
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.DK_INST=e})</script>
 <meta name="apple-mobile-web-app-title" content="DKNL City">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DKNL">
@@ -339,6 +342,7 @@ body.phone #start p{font-size:14.5px;order:3;margin:4px 0 10px}body.phone #start
   <textarea id="edCode" style="display:none" readonly></textarea>
 </div>
 <div id="fade"></div>
+<div id="instov" class="profov"><div class="in"><h2>HRA NA PLOCHU</h2><div id="instTx"></div><button id="instX">ZAVŘÍT</button></div></div>
 <div id="profile"><div class="in">
   <h2>PROFIL A ULOŽENÍ</h2>
   <div id="profInfo"></div>
@@ -363,7 +367,7 @@ body.phone #start p{font-size:14.5px;order:3;margin:4px 0 10px}body.phone #start
   <div class="in">
     <h1 id="logo">DKNL<span>CITY · DVŮR KRÁLOVÉ</span></h1>
     <p>Město na Labi, safari za humny a policie, která nespí. Vyber si, kým budeš – žák (vybereš si školu), taxikář, řidič autobusu, policista, záchranář, pivovarník, kurýr nebo zločinec. Ve všední dny tě čeká škola nebo práce, a kdo nechodí, má průšvih.</p>
-    <div class="btns"><button id="play">HRÁT</button><button id="newg" class="alt" style="display:none">NOVÁ HRA</button><button id="qual" class="alt">GRAFIKA: VYSOKÁ</button><button id="prof" class="alt"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg> PROFIL / ULOŽENÍ</button><button id="dcBtn" class="dc" title="Otevře Discord server DKNL City (Discord je od 13 let)"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg> PŘIPOJIT K DISCORDU</button></div>
+    <div class="btns"><button id="play">HRÁT</button><button id="newg" class="alt" style="display:none">NOVÁ HRA</button><button id="qual" class="alt">GRAFIKA: VYSOKÁ</button><button id="prof" class="alt"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg> PROFIL / ULOŽENÍ</button><button id="dcBtn" class="dc" title="Otevře Discord server DKNL City (Discord je od 13 let)"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg> PŘIPOJIT K DISCORDU</button><button id="inst" class="alt" style="display:none"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg> HRA NA PLOCHU</button></div>
     <div id="hraci" style="display:none"></div>
     <div class="ctr">
       <div><span class="k">W A S D</span> pohyb / řízení</div><div><span class="k">MYŠ</span> rozhlížení, míření</div>
@@ -430,15 +434,15 @@ body.phone #start p{font-size:14.5px;order:3;margin:4px 0 10px}body.phone #start
 <script src="lib/ShaderPass.js"></script>
 <script src="lib/UnrealBloomPass.js"></script>
 <script src="lib/BufferGeometryUtils.js"></script>
-<script src="js/mapdata.js?v=202612250004"></script>
-<script src="js/terrain.js?v=202612250004"></script>
-<script src="js/addr.js?v=202612250004"></script>
-<script src="js/world.js?v=202612250004"></script>
-<script src="js/phototex.js?v=202612250004"></script>
-<script src="js/build.js?v=202612250004"></script>
-<script src="js/entities.js?v=202612250004"></script>
-<script src="js/audio.js?v=202612250004"></script>
-<script src="js/interiors.js?v=202612250004"></script>
-<script src="js/game.js?v=202612250004"></script>
+<script src="js/mapdata.js?v=202612250037"></script>
+<script src="js/terrain.js?v=202612250037"></script>
+<script src="js/addr.js?v=202612250037"></script>
+<script src="js/world.js?v=202612250037"></script>
+<script src="js/phototex.js?v=202612250037"></script>
+<script src="js/build.js?v=202612250037"></script>
+<script src="js/entities.js?v=202612250037"></script>
+<script src="js/audio.js?v=202612250037"></script>
+<script src="js/interiors.js?v=202612250037"></script>
+<script src="js/game.js?v=202612250037"></script>
 </body>
 </html>

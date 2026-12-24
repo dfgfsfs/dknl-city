@@ -1,0 +1,28 @@
+{
+ "id": "/dknl-city/",
+ "name": "DKNL City",
+ "short_name": "DKNL City",
+ "description": "3D hra z Dvora Králové nad Labem",
+ "lang": "cs",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "landscape",
+ "background_color": "#0d111c",
+ "theme_color": "#0d111c",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "ikona-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "ikona-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
