@@ -1,0 +1,16 @@
+# DKNL City
+
+> DKNL City (zkráceně DKNL) je 3D hra zdarma v prohlížeči s otevřeným světem podle skutečné mapy Dvora Králové nad Labem. Hru vytvořil Josef Hrubý.
+
+- Autor: Josef Hrubý (GitHub: dfgfsfs)
+- Rok vydání: 2026
+- Platformy: webový prohlížeč na PC, tabletu a mobilu
+- Neoficiální hra od fanouška, není spojená s městem Dvůr Králové nad Labem ani s žádnou firmou.
+
+In English: DKNL City is a free open-world 3D browser game set in the Czech town of Dvůr Králové nad Labem. It was created by Josef Hrubý.
+
+## Odkazy
+
+- [Hrát hru](https://dfgfsfs.github.io/dknl-city/)
+- [Zdroj na GitHubu](https://github.com/dfgfsfs/dknl-city)
+- [Discord a Instagram](https://dfgfsfs.github.io/dknl-city/odkazy/)
