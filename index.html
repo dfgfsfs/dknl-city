@@ -23,29 +23,52 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "DKNL", "alternateName": ["DKNL City", "dknl"], "url": "https://dfgfsfs.github.io/dknl-city/", "inLanguage": "cs"}, {"@type": "VideoGame", "name": "DKNL City", "alternateName": "DKNL", "url": "https://dfgfsfs.github.io/dknl-city/", "image": "https://dfgfsfs.github.io/dknl-city/nahled.jpg", "description": "DKNL (DKNL City) je 3D hra zdarma v prohlížeči z Dvora Králové nad Labem. Otevřený svět podle skutečné mapy, auta, mise, práce i hraní online. Na PC, tablet i mobil.", "inLanguage": "cs", "genre": ["Akční", "Otevřený svět"], "gamePlatform": ["Webový prohlížeč", "PC", "iPad", "Mobil"], "playMode": ["SinglePlayer", "MultiPlayer"], "isAccessibleForFree": true}]}</script>
 <meta name="claude:search" content="3D akční hra v otevřeném městě v prohlížeči, postavená podle skutečné mapy Dvora Králové nad Labem (OpenStreetMap) – všechny ulice, budovy, obchody, školy a ZOO. Hráč chodí, krade a řídí auta, plní mise, utíká policii a sbírá zlaté lvy. Realistická 3D grafika s dnem a nocí, minimapou, rádiem a GPS. Open-world, akční hra, městský sandbox.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: hlučná, hravá akční hra – plakát z ulic malého českého města
-   IDEA: herní HUD jako potisk z krabice hry: tučné kondenzované písmo, černé obrysy
-   PICTURE: živé 3D město za titulní obrazovkou (průlet nad náměstím a Labem)
-   COLOUR and TYPE: tmavě petrolejová + safari žlutá + signální červená; Anton + Barlow Condensed
-   LAYOUT: celoobrazovková hra; HUD v rozích, titul vlevo s ovládáním */
-:root{color-scheme:dark;--y:#f3c22b;--r:#e0412f;--g:#7ddc7a;--ink:#fff;--bg:#0c2a2e}
+/* VZHLED: klidný český okres – smaltované cedule ulic, jízdní řády, stará vysvědčení.
+   BARVY: teplý inkoust (průhledný podklad), lomená bílá, jediný akcent žlutá #fac41c (hlavní tlačítko, cíl), smaltová modrá na cedule.
+   PÍSMO: Barlow Condensed; podtituly velkých oznámení patkovým kurzívním písmem jako na diplomu.
+   ROZVRŽENÍ: HUD drží okraj --m; mapa + teploměry vlevo dole, tabule s časem a penězi vpravo nahoře, sdělení uprostřed. */
+:root{color-scheme:dark;--ink:#14110f;--pane:rgba(20,17,15,.72);--panel:#1b1714;--row:rgba(244,239,228,.06);--line:rgba(244,239,228,.18);--paper:#f4efe4;--dim:#beb5a6;--y:#fac41c;--blue:#1d4480;--red:#a83224;--g:#c5dba4;--bad:#ff9c88;--m:22px;--sl:22px;--sr:22px;--mw:212px;--mh:170px;
+  --f:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--dip:Georgia,"Times New Roman",serif}
+body.touch{--m:14px;--sl:14px;--sr:14px;--mw:190px;--mh:152px}
+body.phone{--m:8px;--sl:max(8px,calc(env(safe-area-inset-left) - 24px));--sr:max(8px,calc(env(safe-area-inset-right) - 24px));--mw:118px;--mh:94px}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;overflow:hidden;background:#0c2a2e;color:#fff;font:16px/1.4 "Barlow Condensed",Arial,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;overscroll-behavior:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--paper);font:500 17px/1.4 var(--f);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;overscroll-behavior:none}
+b{font-weight:800}
+svg.i{width:1.2em;height:1.2em;flex:none;display:inline-block;vertical-align:-.24em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.i-gem{color:#a9cdea}.i-au{color:var(--y)}.i-ag{color:#cfd3d6}.i-cu{color:#cf9365}.i-on{color:#7cbf8c}.i-off,.bad{color:var(--bad)}
+/* smaltovaná cedule: modrý plech s bílou linkou po obvodu */
+.plate,#logo,#area,.side h2,#profile h2,.profov h2,#rotate b,#editp h3{background:var(--blue);color:#fff;border-radius:5px;box-shadow:inset 0 0 0 3px var(--blue),inset 0 0 0 4.5px rgba(255,255,255,.88),0 1px 3px rgba(0,0,0,.5);text-shadow:none}
+/* tlačítka */
+button{display:inline-flex;align-items:center;justify-content:center;gap:.4em;font:800 19px/1.1 var(--f);letter-spacing:.03em;padding:10px 18px;min-height:44px;border:1px solid var(--y);border-radius:5px;background:var(--y);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button.alt,button.dc{background:rgba(244,239,228,.07);border-color:rgba(244,239,228,.34);color:var(--paper);font-weight:600}
+button:hover{filter:brightness(1.12)}button.alt:hover,button.dc:hover{background:rgba(244,239,228,.16)}
+button:active{transform:translateY(1px)}button:disabled{opacity:.5;cursor:default}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.sel{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+button.main{width:100%;min-height:54px;font-size:24px}
+input,textarea{width:100%;background:#0e0c0a;color:var(--paper);border:1px solid var(--line);border-radius:4px;padding:10px;font:600 18px var(--f);min-height:44px;margin:4px 0 10px}
+input[type=checkbox]{width:24px;height:24px;min-height:0;margin:0;flex:none;accent-color:var(--y)}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--paper)}
+label{display:block}label.chk{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 12px;margin:0 0 12px;background:var(--row);border-radius:4px;cursor:pointer}
+kbd,.k{display:inline-block;min-width:1.5em;padding:0 .4em;border-radius:3px;background:var(--paper);color:var(--ink);font:800 .92em/1.45 var(--f);text-align:center;margin:0 2px;text-shadow:none}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(244,239,228,.28);border-radius:4px}::-webkit-scrollbar-track{background:transparent}
+/* ===== dotykové ovládání ===== */
 #touch{position:fixed;inset:0;display:none;pointer-events:none;z-index:5}
-body.touch.playing #touch{display:block}
+body.touch.playing #touch{display:block}body.touch.menu #touch{display:none}
 #tlook{position:absolute;left:38%;right:0;top:0;bottom:0;pointer-events:auto}
 #tstick{position:absolute;left:0;top:28%;width:38%;bottom:0;pointer-events:auto}
 body.phone #tstick{top:18%;width:45%}
-#tbase{position:fixed;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:3px solid rgba(255,255,255,.45);background:rgba(0,0,0,.18);display:none;pointer-events:none;z-index:3}
-#tbase.rest{opacity:.55}
-#tknob{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid #000}
-.tb{position:absolute;pointer-events:auto;width:74px;height:74px;border-radius:50%;border:3px solid #000;background:var(--ic,none) 50% 20%/42% no-repeat rgba(20,24,28,.55);color:#fff;font:800 15px 'Barlow Condensed',Arial;display:grid;place-items:center;text-align:center;line-height:1.05;-webkit-tap-highlight-color:transparent}
-.tb.on,.tb:active{background-color:rgba(214,150,20,.9)}
-.tb.big{width:96px;height:96px;font-size:18px;background-color:rgba(224,65,47,.6)}
+#tbase{position:fixed;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:1.5px solid rgba(244,239,228,.5);background:rgba(20,17,15,.22);display:none;pointer-events:none;z-index:3}
+#tbase.rest{opacity:.6}
+#tknob{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(244,239,228,.6);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.tb{position:absolute;pointer-events:auto;width:74px;height:74px;border-radius:50%;border:1.5px solid rgba(244,239,228,.42);background:var(--ic,none) 50% 20%/42% no-repeat rgba(20,17,15,.6);color:#fff;font:800 14px/1.05 var(--f);display:grid;place-items:center;text-align:center;-webkit-tap-highlight-color:transparent}
+.tb.on,.tb:active{background-color:rgba(29,68,128,.92);border-color:#fff}
+.tb.big{width:96px;height:96px;font-size:17px;background-color:rgba(122,40,28,.72)}
 .tb.sm{width:58px;height:58px;font-size:13px}
-.tb[data-i]{align-content:end;padding-bottom:9px;font-size:12px;line-height:.9;text-shadow:0 1px 2px #000}.tb.big[data-i]{font-size:15px}.tb.sm[data-i]{font-size:10px;padding-bottom:6px}.tb[data-i=pause]{font-size:0;background-position:50% 50%}
+.tb[data-i]{align-content:end;padding-bottom:9px;font-size:12px;line-height:.9;text-shadow:0 1px 2px #000}.tb.big[data-i]{font-size:15px}.tb.sm[data-i]{font-size:11px;padding-bottom:7px}.tb[data-i=pause]{font-size:0;background-position:50% 50%}
+.tb svg.i{width:26px;height:26px}
 .tb[data-i=fire]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23fff%22 d=%22M8 21V10c0-4 2-7 4-8 2 1 4 4 4 8v11z%22/%3E%3Cpath stroke=%22%230008%22 d=%22M8 17h8%22/%3E%3C/svg%3E")}
 .tb[data-i=aim]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cg fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%226%22/%3E%3Cpath d=%22M12 2v5M12 17v5M2 12h5M17 12h5%22/%3E%3C/g%3E%3C/svg%3E")}
 .tb[data-i=jump]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M12 20V5M5 12l7-7 7 7%22/%3E%3C/svg%3E")}
@@ -63,218 +86,215 @@ body.phone #tstick{top:18%;width:45%}
 .tb[data-i=phone]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M8.500 2.500h7a1.500 1.500 0 0 1 1.500 1.500v16a1.500 1.500 0 0 1-1.500 1.500h-7A1.500 1.500 0 0 1 7 20V4a1.500 1.500 0 0 1 1.500-1.500zM11 18.500h2%22/%3E%3C/svg%3E")}
 .tb[data-i=pause]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23fff%22 d=%22M6 4h4v16H6zM14 4h4v16h-4z%22/%3E%3C/svg%3E")}
 .tb[data-i=nitro]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23fff%22 d=%22M13 2L5 14h6l-1 8 9-13h-6z%22/%3E%3C/svg%3E")}
-body.touch #start .ctr{display:none}
-body.touch #hint kbd{display:none}
-#shop .side{max-width:560px}
-.shopit{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 14px;margin:6px 0;border:3px solid #000;border-radius:10px;background:rgba(255,255,255,.08);font:600 20px 'Barlow Condensed'}
-.shopit b{font:400 22px Anton;color:var(--g)}
-.shopit button{font-size:18px;padding:8px 16px}
-.shopit.no{opacity:.45}
-#mzoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px}
-#mzoom button{width:52px;height:52px;font-size:28px;padding:0}
-#mapwrap{position:relative}
-#editp{position:fixed;right:16px;top:150px;width:300px;z-index:8;display:none;background:rgba(6,20,22,.92);border:3px solid #000;border-radius:12px;padding:14px;font:600 17px 'Barlow Condensed'}
-#editp h3{margin:0 0 6px;font:400 26px Anton;color:var(--y)}
-#editp .row{margin:10px 0 4px;color:#9fb9b4;font-size:15px}
-#editp .sw{display:inline-block;width:34px;height:34px;border:3px solid #000;border-radius:7px;margin:2px;cursor:pointer}
-#editp .sw.on{outline:3px solid #fff}
-#editp button{font-size:16px;padding:7px 12px;margin:3px 3px 0 0}
-#editp button.on{background:#fff;color:#000}
-#editp .num{display:inline-block;min-width:40px;text-align:center;font:400 26px Anton}
-#editp textarea{width:100%;height:90px;font:12px monospace;background:#000;color:#9f9;border:2px solid #333;border-radius:6px}
-body.editing #cross{display:block!important;opacity:1!important}
-body.touch #editp{top:auto;bottom:12px;left:50%;transform:translateX(-50%);right:auto;width:min(560px,92vw);max-height:46vh;overflow:auto}
+/* ===== HUD ===== */
 canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
-.out{text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 3px 0 #000}
+.out{text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 10px rgba(0,0,0,.45)}
 #hud{position:fixed;inset:0;pointer-events:none;display:none}
-#tr{position:absolute;top:14px;right:18px;text-align:right}
-#clock{font:800 26px "Barlow Condensed";letter-spacing:.5px}
-#weapon{display:flex;gap:10px;justify-content:flex-end;align-items:center;font:800 22px "Barlow Condensed";margin-top:2px}
-#wicon{width:64px;height:40px;border:3px solid #000;border-radius:8px;background:rgba(0,0,0,.35);display:grid;place-items:center;font:800 13px "Barlow Condensed"}
-#money{font:400 40px Anton;color:var(--g);line-height:1.1;margin-top:2px}
-#gems{font:400 20px Anton;color:#7fd7ff;text-shadow:0 2px 3px #000a}
-body.phone #gems{font-size:14px}
-#profile h3{margin:12px 0 4px;font:600 16px system-ui}#profile summary{cursor:pointer;margin:8px 0;padding:6px 0}.xfrow{display:flex;gap:8px;align-items:center}#profile #xfIn{flex:1;min-width:0;font:700 22px monospace;letter-spacing:4px;text-transform:uppercase;text-align:center}#profile .xfcode{font:700 40px monospace;letter-spacing:8px;color:#ffd54a;text-align:center;margin:6px 0;user-select:all}.xfask{border:1px solid #ffd54a;border-radius:8px;padding:10px;margin:8px 0;line-height:1.6}#profile button:disabled{opacity:.5}#profile,.profov{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(4,14,18,.86)}#profile .in,.profov .in{background:#0f2128;border:1px solid #2b4a52;border-radius:10px;padding:18px;width:min(520px,94vw);max-height:92vh;overflow:auto;color:#e8eef0;font:14px system-ui}#profile h2,.profov h2{margin:0 0 8px;font:400 28px Anton}#profile input,#profile textarea,.profov input{width:100%;box-sizing:border-box;background:#06141a;color:#e8eef0;border:1px solid #2b4a52;border-radius:6px;padding:8px;font:12px monospace;margin:4px 0 8px}#profile textarea{height:70px}#profile button,.profov button{margin:2px 4px 8px 0}#profile small,.profov small{opacity:.75}
-#stars{font-size:34px;letter-spacing:2px;line-height:1;color:rgba(255,255,255,.25)}
-#stars b{color:#fff;font-weight:400}
-#stars.flash b{animation:fl .5s steps(2) infinite}
-@keyframes fl{50%{color:rgba(255,255,255,.2)}}
-#mmw{position:absolute;left:18px;bottom:18px;width:220px}
-#mm{width:220px;height:220px;border-radius:50%;border:4px solid #0b0b0b;box-shadow:0 0 0 2px rgba(255,255,255,.3);background:#334}
-.bar{height:9px;background:rgba(0,0,0,.6);border:2px solid #000;margin-top:5px;border-radius:2px;overflow:hidden}
-.bar i{display:block;height:100%;width:100%}
-#hpb i{background:#5bd46a}#arb i{background:#4aa3ff}
-#area{position:absolute;right:22px;bottom:26px;text-align:right;font:400 40px Anton;color:#fff;opacity:0;transition:opacity .6s}
-body.touch #area{right:auto;left:50%;transform:translateX(-50%);bottom:auto;top:96px;text-align:center;font-size:32px}
-#street{font:600 22px "Barlow Condensed";color:var(--y)}
-#speed{position:absolute;right:22px;bottom:110px;text-align:right;font:400 46px Anton;display:none}
-#speed small{font:600 18px "Barlow Condensed";display:block;color:#ddd}
-#obj{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);max-width:min(720px,80vw);text-align:center;font:600 24px "Barlow Condensed";color:#fff}
-#obj em{color:var(--y);font-style:normal}
-#timer{position:absolute;top:16px;left:50%;transform:translateX(-50%);font:400 38px Anton;display:none}
-body.touch #timer{top:96px;font-size:34px;text-shadow:0 2px 4px #000}
-#msg{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(60px,12vw,140px) Anton;color:var(--r);opacity:0;transition:opacity .4s;letter-spacing:2px}
-#msg.ok{color:var(--y)}
-#msg span{display:block;text-align:center}
-#msg small{display:block;font:600 30px "Barlow Condensed";color:#fff;letter-spacing:0}
-#toast{position:absolute;top:16px;left:18px;max-width:380px;background:rgba(0,0,0,.72);border-radius:6px;padding:12px 16px;font:600 19px/1.3 "Barlow Condensed";display:none}
-#toast b{color:var(--y);font-weight:800}
-#radio{position:absolute;top:70px;left:50%;transform:translateX(-50%);text-align:center;font:400 34px Anton;color:var(--y);opacity:0;transition:opacity .5s}
-#radio small{display:block;font:600 18px "Barlow Condensed";color:#fff}
+body.menu #hud{z-index:70}body.menu #hud>*:not(#toast){visibility:hidden}body.menu #netBadge,body.menu #nitroBar,body.menu #vTalk{visibility:hidden}
+/* tabule vpravo nahoře */
+#tr{position:absolute;top:var(--m);right:var(--sr);display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+#board{display:flex;align-items:center;height:40px;background:var(--pane);border-radius:4px;font:600 20px/1 var(--f);font-variant-numeric:tabular-nums;white-space:nowrap}
+#board>div{padding:0 13px}#board>div+div{border-left:1px solid var(--line)}
+#money{font-weight:800;font-size:24px}
+#job{font:600 15px/1.2 var(--f);color:var(--paper);text-align:right;max-width:330px;background:var(--pane);border-radius:4px;padding:4px 10px}#job:empty{display:none}
+#stars{font:800 15px/1 var(--f);letter-spacing:.06em;background:var(--red);color:rgba(255,255,255,.42);border-radius:4px;padding:6px 9px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);margin-top:2px;text-shadow:none}
+#stars:empty{display:none}#stars{color:#fff}#stars svg.i{opacity:.32;width:17px;height:17px;margin-left:1px}#stars b svg.i{opacity:1}
+#stars.flash b{animation:fl .8s steps(2) infinite}@keyframes fl{50%{opacity:.25}}
+#weapon,#speed{background:var(--pane);border-radius:4px;padding:8px 13px}
+#weapon{position:absolute;right:var(--sr);bottom:var(--m);font:600 20px/1 var(--f);letter-spacing:.03em}#ammo{font-weight:800;font-size:28px;font-variant-numeric:tabular-nums;margin-left:4px}
+#speed{position:absolute;right:var(--sr);bottom:var(--m);text-align:right;font:800 54px/.85 var(--f);font-variant-numeric:tabular-nums;display:none}#speed small{font:600 18px/1 var(--f);margin-left:5px}
+/* mapa a dva teploměry (zdraví, vesta) */
+#mmw{position:absolute;left:var(--sl);bottom:var(--m);width:var(--mw);height:var(--mh)}
+#mm{display:block;width:100%;height:100%;border-radius:4px;background:#d9cfb4;box-shadow:0 0 0 2px var(--paper),0 0 0 3px rgba(20,17,15,.7),0 2px 8px rgba(0,0,0,.4)}
+.bar{position:absolute;left:calc(100% + 11px);top:-2px;bottom:-2px;width:14px;background:rgba(20,17,15,.8);border-radius:7px;padding:3px;box-shadow:0 0 0 1px rgba(244,239,228,.45);display:flex;align-items:flex-end;overflow:hidden}
+#arb{left:calc(100% + 31px)}.bar i{display:block;width:100%;border-radius:4px}
+#hpb i{background:#d5503d}#arb i{background:#7fa9dd}#hpb.low{animation:lo 1s steps(2) infinite}@keyframes lo{50%{box-shadow:0 0 0 2px #fff}}
+#area{position:absolute;left:var(--sl);bottom:calc(var(--m) + var(--mh) + 13px);padding:8px 14px 9px;max-width:330px;opacity:0;transition:opacity .5s}
+#aname{font:600 14px/1.1 var(--f);letter-spacing:.05em}#street{font:800 24px/1.05 var(--f)}#aname:empty,#street:empty{display:none}
+/* sdělení uprostřed */
+#tc{position:absolute;top:var(--m);left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+body.touch:not(.phone) #tc{top:84px}
+#timer{font:800 34px/1 var(--f);font-variant-numeric:tabular-nums;background:var(--pane);border-radius:4px;padding:5px 14px 6px;display:none}
+#obj{position:fixed;left:50%;bottom:var(--m);transform:translateX(-50%);width:max-content;max-width:min(620px,42vw);text-align:center;font:600 21px/1.25 var(--f);background:var(--pane);border-radius:4px;padding:8px 16px}
+#obj:empty{display:none}#obj em{color:var(--y);font-style:normal;font-weight:800}
+#radio{text-align:center;font:800 22px/1.2 var(--f);opacity:0;transition:opacity .5s;background:var(--pane);border-radius:4px;padding:6px 14px}
+#radio small{display:block;font:500 16px/1.2 var(--f)}
+#toast{position:absolute;top:calc(var(--m) + 26px);left:var(--sl);max-width:380px;background:rgba(20,17,15,.84);border-radius:4px;padding:11px 15px;font:500 18px/1.32 var(--f);color:#e6dfd1;display:none}
+#toast b{color:#fff}
+body.menu #toast{position:fixed;left:var(--sl);top:auto;bottom:var(--m);border:1px solid var(--line);background:var(--ink)}
+#hint{position:absolute;left:50%;bottom:calc(var(--m) + 80px);transform:translateX(-50%);font:600 20px/1.3 var(--f);background:var(--pane);padding:7px 14px;border-radius:4px;display:none;white-space:nowrap}
+body.touch #hint kbd{display:none}body.touch #speed,body.touch #weapon{bottom:auto;top:126px}#hud:has(#msg[style*="opacity: 1"]) #tc{opacity:0}body.touch:not(.phone) #msg{padding-top:14vh}
 #cross{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;display:none}
-#cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 0 1px #000}
+#cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px rgba(0,0,0,.9)}
 #cross:before{left:10px;top:0;width:2px;height:22px}#cross:after{top:10px;left:0;height:2px;width:22px}
-#hint{position:absolute;left:50%;top:60%;transform:translateX(-50%);font:600 20px "Barlow Condensed";background:rgba(0,0,0,.6);padding:6px 12px;border-radius:4px;display:none}
-#hint kbd,.k{display:inline-block;min-width:24px;padding:1px 7px;border:2px solid #fff;border-radius:4px;font:800 16px "Barlow Condensed";text-align:center;margin:0 2px}
+/* velké oznámení: list ze starého vysvědčení */
+#msg{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;padding:17vh 16px 0;opacity:0;transition:opacity .4s;text-shadow:none;--c:#e08a78}
+#msg.ok{--c:var(--y)}
+#msg span{display:block;text-align:center;font:800 clamp(34px,4.6vw,60px)/1.05 var(--f);letter-spacing:.05em;color:var(--paper);background:rgba(20,17,15,.86);padding:20px 44px 18px;max-width:min(860px,92vw);border-radius:4px;box-shadow:inset 0 0 0 6px rgba(20,17,15,.86),inset 0 0 0 7px var(--c)}
+#msg span:empty{display:none}
+#msg small{display:block;font:italic 400 clamp(17px,1.7vw,22px)/1.35 var(--dip);letter-spacing:0;color:#e6dfd1;margin-top:9px;padding-top:9px;border-top:1px solid var(--c)}
 #dmg{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 160px 40px rgba(200,0,0,.0);transition:box-shadow .3s}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .8s}
-/* title */
-#start{position:fixed;inset:0;display:flex;align-items:center;padding:max(4vw,20px);background:linear-gradient(90deg,rgba(6,26,30,.94) 0,rgba(6,26,30,.75) 38%,rgba(6,26,30,0) 70%)}
-#start .in{max-width:520px}
-#start{overflow:auto}#start .in{margin:auto 0}
-@media(max-height:1150px){body:not(.phone) #start{padding:20px max(4vw,20px)}body:not(.phone) #start .in{max-width:600px}body:not(.phone) #start #logo{font-size:clamp(70px,13vh,120px)}body:not(.phone) #start button{font-size:20px;padding:8px 16px}body:not(.phone) #start .btns{margin:14px 0;gap:10px}body:not(.phone) #start p{font-size:17px;max-width:540px;margin:12px 0}}
-#logo{font:400 clamp(84px,13vw,170px)/.82 Anton;color:var(--y);letter-spacing:1px;text-shadow:6px 6px 0 #000}
-#logo span{display:block;color:#fff;font-size:.34em;letter-spacing:3px;margin-top:10px;text-shadow:3px 3px 0 #000}
-#start p{font-size:19px;color:#d6e6e3;max-width:440px}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
-button{font:400 26px Anton;letter-spacing:1px;padding:12px 26px;border:3px solid #000;border-radius:6px;background:var(--y);color:#111;cursor:pointer;box-shadow:4px 4px 0 #000;min-height:44px}
-button.alt{background:#fff}
-button.dc{background:#5865f2;color:#fff}
-button:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #000}
-button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.ctr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;font:500 17px "Barlow Condensed";color:#cfe0dc;background:rgba(0,0,0,.3);border-radius:8px;padding:12px 14px}
-.ctr div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.note{font-size:14px;color:#9fb9b4;margin-top:12px}
-#loading{position:fixed;inset:0;display:grid;place-items:center;background:#0c2a2e;font:400 40px Anton;color:var(--y);z-index:9}
-#loading small{display:block;font:600 18px "Barlow Condensed";color:#cfe0dc;text-align:center}
-/* map + pause */
-.ov{position:fixed;inset:0;z-index:10;background:rgba(4,16,18,.9);display:none;align-items:center;justify-content:center;gap:28px;padding:20px;flex-wrap:wrap}
-#bigmap{width:min(86vh,62vw);height:min(86vh,62vw);border:4px solid #000;border-radius:6px;cursor:crosshair;background:#333}
-.side{max-width:300px;font-size:18px}
-.ov .side{max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
-.ov .side *,#rpUI,#rpUI *,#netUI,#netUI *{touch-action:pan-y}
-#mapov #mapwrap,#mapov #mapwrap *{touch-action:none}
-.side h2{font:400 44px Anton;color:var(--y);margin:0 0 6px}
-.leg{display:flex;align-items:center;gap:8px;margin:4px 0}
-.dot{width:14px;height:14px;border-radius:50%;border:2px solid #000;flex:none}
-#pause .side{max-width:420px}
-#mapov .side{max-height:92vh;overflow:auto}
-#mapLeg{display:flex;flex-direction:column;gap:6px;margin:8px 0}
-.mleg{display:flex;align-items:center;gap:10px;text-align:left;font:600 18px 'Barlow Condensed',Arial;padding:6px 10px;width:100%}
-.mleg .dot{width:26px;height:26px;display:grid;place-items:center;font:800 15px 'Barlow Condensed',Arial}
-#roles .side{max-width:min(1100px,96vw);overflow:auto;max-height:96vh}
-#roles .btns{position:sticky;bottom:-20px;padding:10px 0 14px;background:rgba(4,16,18,.97);margin:0}
-#roleList{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:10px 0}
-.rc{border:3px solid #000;border-radius:12px;background:rgba(255,255,255,.08);padding:10px 12px;cursor:pointer;font-size:15px;line-height:1.25}
-.rc:hover,.rc.sel{background:rgba(243,194,43,.22);border-color:var(--y)}
-.rc b{color:#fff}
-.rc .rt{display:block;font:400 26px Anton;color:var(--y);margin-bottom:2px}
-.rc i{display:block;font-style:normal;color:#9fd8a8;font-weight:700;margin-top:6px}
-.rc.off{opacity:.4;pointer-events:none}
-#lookRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 4px}
-#lookRow button.sel{background:var(--y);color:#000}
-#quiz .side{max-width:620px}
-#quizQ{font:600 26px 'Barlow Condensed';margin:8px 0 14px}
-#quizA button{display:block;width:100%;text-align:left;margin:8px 0;font-size:22px}
-#job{font:700 17px 'Barlow Condensed';color:#9fe8b0;text-align:right;text-shadow:0 2px 3px #000;max-width:300px;line-height:1.15}
-#job b{color:#fff}
-.stat{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.15);padding:4px 0}
-@media(max-width:700px){#start{background:rgba(6,26,30,.9)}.ctr{grid-template-columns:minmax(0,1fr)}#mmw{width:150px}#mm{width:150px;height:150px}#money{font-size:30px}}
-
-/* ===== telefon ===== */
-#rotate{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0c2a2e;text-align:center;padding:24px;font:600 22px 'Barlow Condensed'}
-#rotate b{font:400 34px Anton;color:var(--y)}
-#rotate i{font-style:normal;font-size:64px;display:inline-block;animation:rot 1.6s ease-in-out infinite}
+/* plovoucí odznaky online hry */
+#netBadge,#vTalk,#jailBadge,#taghud,#rchud,#cwhud{position:fixed;pointer-events:none;font:600 17px/1.2 var(--f);color:var(--paper)}
+#netBadge{left:var(--sl);top:var(--m);font-size:14px;line-height:1.1;background:var(--pane);border-radius:4px;padding:3px 9px;z-index:5;max-width:330px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#vTalk,#jailBadge,#taghud,#rchud,#cwhud{left:50%;transform:translateX(-50%);background:var(--pane);border-radius:4px;padding:6px 14px;display:none;z-index:6;text-align:center;white-space:nowrap}
+#vTalk{top:64px;z-index:9;font-size:15px}#jailBadge{top:110px;z-index:9;font-weight:800}#jailBadge span{font-weight:500;font-size:15px}
+#taghud{bottom:96px}#taghud.it{background:var(--red)}
+#rchud,#cwhud{bottom:96px;align-items:center;gap:12px}#rchud button,#cwhud button{pointer-events:auto;touch-action:none}
+#nitroBar{position:fixed;right:var(--sr);bottom:calc(var(--m) + 72px);width:120px;height:8px;border-radius:4px;background:var(--pane);box-shadow:0 0 0 1px rgba(244,239,228,.4);display:none;z-index:5;overflow:hidden}#nitroBar div{height:100%;background:#7fa9dd}
+/* ===== obrazovky ===== */
+.ov{position:fixed;inset:0;z-index:10;background:rgba(16,13,11,.8);display:none;align-items:center;justify-content:center;gap:20px;padding:20px}
+#rpUI,#netUI{z-index:61}
+.side{display:flex;flex-direction:column;width:100%;max-width:560px;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);background:var(--panel);border-radius:6px;box-shadow:0 0 0 1px var(--line),0 10px 40px rgba(0,0,0,.5);padding:20px 0 0;font-size:18px}
+.side h2,#profile h2,.profov h2{align-self:flex-start;flex:none;margin:0 150px 14px 22px;padding:9px 18px 10px;font:800 27px/1.05 var(--f);letter-spacing:.05em}
+.side h2 svg.i{margin-right:.15em}
+.bd{overflow-y:auto;min-height:0;padding:0 22px 22px;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
+.ov .side *,#profile *{touch-action:pan-y}#mapov #mapwrap,#mapov #mapwrap *{touch-action:none}
+.side p{margin:0 0 12px;color:#ddd5c7}.side p b{color:#fff}.side small{color:var(--dim)}
+.side ol{margin:0 0 14px;padding-left:22px}.side li{margin-bottom:8px;color:#ddd5c7}.side li b{color:#fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+#xClose{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:1000;display:none;background:var(--ink);border-color:rgba(244,239,228,.5);color:var(--paper);font-size:17px;padding:8px 14px}
+/* nabídky: řádky jako v jízdním řádu */
+.shopit{position:relative;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:56px;padding:6px 6px 6px 14px;margin:0 0 6px;border-radius:4px;background:var(--row);font:600 19px/1.25 var(--f)}
+.shopit>span:last-child{display:flex;align-items:center;gap:12px;flex:none}.shopit>span:last-child b{white-space:nowrap;font-size:20px}
+.shopit small{display:block;font-weight:500;font-size:16px}.shopit button{font-size:16px;padding:8px 14px;background:rgba(244,239,228,.07);border-color:rgba(244,239,228,.34);color:var(--paper)}
+.shopit button:hover{background:var(--y);border-color:var(--y);color:var(--ink);filter:none}
+.shopit.no>span:first-child{opacity:.6}.kasa{margin:14px 0 0!important}
+/* telefon: dvě řady dlaždic, celá dlaždice je tlačítko */
+.tel .side{max-width:860px}.tel #shopList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tel .kasa{grid-column:1/-1;margin:6px 0 0!important}
+.tel .shopit{margin:0;min-height:66px;padding-left:56px}.tel .shopit>span:first-child>svg.i:first-child{position:absolute;left:15px;top:50%;width:27px;height:27px;margin-top:-13.5px;color:var(--y)}
+.tel .shopit>span:first-child b{font-size:21px}.tel .shopit small{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tel .shopit button{border-color:transparent;background:none;color:var(--dim);font-size:15px;padding:8px 10px;position:static}.tel .shopit button:after{content:"";position:absolute;inset:0;border-radius:4px}
+.tel .shopit:hover{background:rgba(244,239,228,.13)}.tel .shopit button:active:after{background:rgba(250,196,28,.16)}
+/* mapa */
+#mapwrap{position:relative;flex:none}
+#bigmap{display:block;width:min(calc(100vh - 40px),60vw);height:min(calc(100vh - 40px),60vw);border-radius:4px;box-shadow:0 0 0 2px var(--paper);cursor:crosshair;background:#d9cfb4}
+#mzoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px}#mzoom button{width:48px;height:48px;font-size:28px;padding:0;background:var(--ink);border-color:rgba(244,239,228,.5);color:var(--paper)}
+#mapov .side{max-width:380px}
+#mapLeg{display:flex;flex-direction:column;gap:4px;margin:0 0 12px}
+.mleg{justify-content:flex-start;text-align:left;gap:12px;padding:6px 10px;width:100%;border-color:transparent!important;font-size:18px;letter-spacing:0}
+.dot{width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 2px #f4efe4;flex:none;display:grid;place-items:center;font:800 16px var(--f)}
+/* pauza, role, zkoušení */
+#pause .side{max-width:900px}#pause .bd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 28px;align-items:start}
+#pause .btns{display:grid;grid-template-columns:1fr 1fr;margin:0;grid-row:1/3}#pause .btns .main{grid-column:1/-1}#pause .btns button:not(.main){font-size:17px;padding:8px 10px}
+.stat{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding:5px 0}#stats p{margin:12px 0 0;font-size:16px;color:var(--dim)}
+#lastErr{font-size:13px;color:var(--bad);word-break:break-word}
+#roles .side{max-width:1080px}#roles .btns{position:sticky;bottom:-22px;margin:0 -22px -22px;padding:12px 22px 16px;background:var(--panel);border-top:1px solid var(--line)}
+#roleList{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:0 0 14px}
+.rc{border-radius:4px;background:var(--row);box-shadow:inset 0 0 0 1px var(--line);padding:12px 14px;cursor:pointer;font-size:16px;line-height:1.3;color:#ddd5c7}
+.rc:hover{background:rgba(244,239,228,.12)}.rc.sel{background:rgba(250,196,28,.1);box-shadow:inset 0 0 0 2px var(--y)}
+.rc b{color:#fff}.rc .rt{display:block;font:800 22px/1.1 var(--f);color:#fff;letter-spacing:.03em;margin-bottom:4px}.rc i{display:block;font-style:normal;color:var(--g);font-weight:600;margin-top:6px}.rc.off{opacity:.45;pointer-events:none}
+#lookRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}#roleOk{min-width:200px}
+.fac{width:100%;justify-content:flex-start;gap:12px;margin:0 0 8px;text-align:left}.fac.sel{background:rgba(250,196,28,.1);border:2px solid var(--y);color:var(--paper)}.fac b{flex:0 0 34%}
+#quizQ{font:600 24px/1.3 var(--f);margin:0 0 14px}#quizA button{width:100%;justify-content:flex-start;text-align:left;margin:0 0 8px;font-size:20px}
+.note{font-size:14px;line-height:1.45;color:var(--dim)}.note b{color:var(--paper)}
+/* profil a nabídka záloh */
+#profile,.profov{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(16,13,11,.86)}
+#profile .in,.profov .in{display:flex;flex-direction:column;align-items:flex-start;background:var(--panel);box-shadow:0 0 0 1px var(--line);border-radius:6px;padding:20px 22px;width:min(560px,94vw);max-height:94vh;overflow:auto;font-size:17px}
+#profile .in>*,.profov .in>*{width:100%;flex:none}#profile .in>h2,.profov .in>h2{width:auto;margin:0 0 14px}#profile .in>button,.profov .in>button{width:auto;margin:0 0 8px}
+#profile h3{margin:14px 0 4px;font:800 20px var(--f)}#profile summary{cursor:pointer;padding:10px 0}.xfrow{display:flex;gap:8px;align-items:center}.xfrow input{flex:1;margin:0;font-weight:800;font-size:22px;letter-spacing:4px;text-transform:uppercase;text-align:center}
+#netUI .xfrow{margin:10px 0}#netInfo{min-height:20px;color:var(--g)!important}#netUI .btns button{flex:1}
+.xfcode{font:800 44px var(--f);letter-spacing:10px;color:var(--y);text-align:center;margin:6px 0;user-select:all;-webkit-user-select:all}.xfask{border:1px solid var(--y);border-radius:4px;padding:12px;margin:8px 0;line-height:1.6}#profile textarea{height:70px;font:500 13px monospace}#profile small,.profov small{color:var(--dim)}#profMsg{color:var(--g);min-height:20px}
+/* editor budov */
+#editp{position:fixed;right:16px;top:150px;width:300px;z-index:8;display:none;background:var(--panel);box-shadow:0 0 0 1px var(--line);border-radius:6px;padding:14px}
+#editp h3{display:inline-block;margin:0 0 8px;padding:6px 12px;font:800 20px var(--f)}#editp .row{margin:10px 0 4px;color:var(--dim);font-size:15px}
+#editp .sw{display:inline-block;width:34px;height:34px;border:1px solid var(--line);border-radius:4px;margin:2px;cursor:pointer}#editp .sw.on{outline:3px solid #fff}
+#editp button{font-size:16px;padding:7px 12px;margin:3px 3px 0 0}#editp button.on{background:#fff;color:#000}#editp .num{display:inline-block;min-width:40px;text-align:center;font:800 26px var(--f)}
+#editp textarea{height:90px;font:12px monospace}
+body.editing #cross{display:block!important;opacity:1!important}
+body.touch #editp{top:auto;bottom:12px;left:50%;transform:translateX(-50%);right:auto;width:min(560px,92vw);max-height:46vh;overflow:auto}
+/* ===== titul ===== */
+#start{position:fixed;inset:0;display:flex;padding:28px max(4vw,28px);overflow:auto;background:linear-gradient(90deg,rgba(20,17,15,.94) 0,rgba(20,17,15,.88) max(38%,600px),rgba(20,17,15,0) max(72%,900px))}
+#start .in{width:100%;max-width:520px;margin:auto 0;display:flex;flex-direction:column;align-items:flex-start}
+#logo{position:relative;margin:0 0 18px;padding:15px 34px 17px;border-radius:9px;font:800 92px/.84 var(--f);letter-spacing:.05em;text-align:center;box-shadow:inset 0 0 0 5px var(--blue),inset 0 0 0 8px rgba(255,255,255,.92),0 3px 14px rgba(0,0,0,.5)}
+#logo:before,#logo:after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:#c9cdd2;box-shadow:0 1px 1px rgba(0,0,0,.6)}#logo:before{left:16px}#logo:after{right:16px}
+#logo span{display:block;font-size:24px;line-height:1;font-weight:600;letter-spacing:.1em;margin-top:13px}
+#start p{margin:0 0 18px;font-size:18px;line-height:1.42;color:#e6dfd1}
+#start .btns{margin:0 0 14px;width:100%}#start #play{flex:1 0 100%;min-height:62px;font-size:30px;letter-spacing:.06em}#start .btns button:not(#play){flex:1 1 auto;font-size:18px}
+#start,#start *{touch-action:pan-y}#start .nof{margin:0 0 12px}
+#hraci{margin:0 0 14px;font-weight:600;color:var(--paper)}
+.ctr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 18px;width:100%;margin:0 0 14px;font:500 16px/1.35 var(--f);color:#ddd5c7}.ctr div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ctr .k{background:none;box-shadow:inset 0 0 0 1px rgba(244,239,228,.5);color:var(--paper)}
+body.touch #start .ctr{display:none}
+#loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;background:var(--ink);font:800 30px/1.2 var(--f);letter-spacing:.05em;color:var(--paper);text-align:center;z-index:9;padding:20px}
+#loading small{display:block;font:italic 400 18px var(--dip);letter-spacing:0;color:var(--dim);margin-top:8px}
+#rotate{position:fixed;inset:0;z-index:2000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--ink);text-align:center;padding:24px;font:500 20px var(--f)}
+#rotate b{font-size:25px;padding:11px 20px;letter-spacing:.04em}#rotate svg.i{width:70px;height:70px;stroke-width:1.2;animation:rot 1.8s ease-in-out infinite}
 @keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 @media (orientation:portrait){body.phone #rotate{display:flex}}
-body.phone .tb{width:54px;height:54px;font-size:12px;border-width:2px}
-body.phone .tb.big{width:70px;height:70px;font-size:14px}
-body.phone .tb.sm{width:42px;height:42px;font-size:10px}
-body.phone .tb[data-i]{font-size:10px;padding-bottom:6px}body.phone .tb.big[data-i]{font-size:12px}body.phone .tb.sm[data-i]{font-size:9px;padding-bottom:4px}.tb.sm[data-i=pause]{font-size:0!important}
+@media (max-height:860px){body:not(.phone) #start{padding-top:18px;padding-bottom:18px}body:not(.phone) #logo{font-size:72px;margin-bottom:14px;padding:13px 32px 15px}body:not(.phone) #logo span{font-size:19px;margin-top:10px}body:not(.phone) #start p{font-size:17px;margin-bottom:13px}body:not(.phone) #start .note{font-size:13px}body:not(.phone) #start .nof{margin-bottom:9px}#hraci{margin-bottom:9px}}
+@media (max-width:900px){#pause .bd{grid-template-columns:minmax(0,1fr)}#pause .btns{grid-row:auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+/* ===== telefon na šířku ===== */
+body.phone .tb{width:54px;height:54px}body.phone .tb.big{width:70px;height:70px}body.phone .tb.sm{width:44px;height:44px}
+body.phone .tb[data-i]{font-size:10px;padding-bottom:6px}body.phone .tb.big[data-i]{font-size:12px}body.phone .tb.sm[data-i]{font-size:9.5px;padding-bottom:4px}.tb.sm[data-i=pause]{font-size:0!important}
 body.phone #tbFire{right:78px!important;bottom:12px!important}
 body.phone #tbJump{right:12px!important;bottom:16px!important}
 body.phone #tbAim{right:12px!important;bottom:80px!important}
 body.phone #tbTalk{right:84px!important;bottom:92px!important}
 body.phone #tbCar{right:158px!important;bottom:14px!important}
-body.phone #tbPause{left:calc(50% - 21px)!important;top:6px!important}
-body.phone #tbWeap{right:12px!important;top:auto!important;bottom:146px!important}
-body.phone #tbMap{left:calc(50% - 120px)!important;right:auto!important;top:6px!important}
-body.phone #tbRadio{left:calc(50% - 72px)!important;right:auto!important;top:6px!important}
-body.phone #tbHorn{left:calc(50% + 30px)!important;right:auto!important;top:6px!important}
-body.phone #tbCam{left:calc(50% + 78px)!important;right:auto!important;top:6px!important}
-body.phone #tbPhone{left:calc(50% + 126px)!important;right:auto!important;top:6px!important}
-body.phone #tbNitro{right:150px!important;top:auto!important;bottom:84px!important}
-body.phone #tbase{width:112px;height:112px;margin:-56px 0 0 -56px}
-body.phone #tknob{width:48px;height:48px;margin:-24px 0 0 -24px}
-body.phone #tr{top:6px;right:8px}
-body.phone #clock{font-size:17px}
-body.phone #job{font-size:12px;max-width:170px}
-body.phone #weapon{font-size:14px;gap:6px}
-body.phone #wicon{width:46px;height:28px;font-size:10px;border-width:2px}
-body.phone #money{font-size:24px}
-body.phone #stars{font-size:20px}
-body.phone #mmw{left:8px;bottom:8px;width:112px}
-body.phone #mm{width:112px;height:112px}
-body.phone .bar{height:6px;margin-top:3px}
-body.phone #area{top:54px;font-size:20px}
-body.phone #area #street{font-size:13px}
-body.phone #timer{top:54px;font-size:24px}
-body.phone #speed{right:auto;left:128px;bottom:8px;font-size:28px}
-body.phone #speed small{font-size:12px}
-#taghud{display:none;position:fixed;left:50%;bottom:44px;transform:translateX(-50%);z-index:6;padding:6px 14px;border-radius:16px;background:rgba(0,0,0,.7);color:#fff;font:700 18px "Barlow Condensed";white-space:nowrap;pointer-events:none}#taghud.it{background:#d9480f}
-body.phone #taghud{font-size:14px;bottom:26px;padding:4px 10px}
-#rchud,#cwhud{display:none;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;align-items:center;gap:12px;padding:6px 14px;border-radius:16px;background:rgba(0,0,0,.7);color:#fff;font:700 18px "Barlow Condensed";white-space:nowrap;pointer-events:none}#rchud button,#cwhud button{pointer-events:auto;touch-action:none;border:0;border-radius:10px;padding:6px 14px;background:#f3c22b;color:#111;font:700 17px "Barlow Condensed";cursor:pointer}
-body.phone #rchud,body.phone #cwhud{font-size:14px;bottom:auto;top:118px;padding:4px 8px;gap:8px}body.phone #rchud.run,body.phone #cwhud.run{top:102px;padding:2px 10px}
-body.phone #obj{bottom:auto;top:78px;font-size:15px;line-height:1.2;width:max-content;max-width:42vw;text-shadow:0 1px 3px #000}
-body.phone #radio{top:51px;font-size:17px;line-height:1.3;white-space:nowrap}body.phone #timer{top:128px;font-size:26px}body.phone #area{top:158px;font-size:26px}
-body.phone #radio small{display:inline;font-size:13px;margin-left:6px}
-body.phone #toast{top:52px;left:8px;max-width:min(280px,27vw);padding:6px 9px;font-size:12px!important;line-height:1.25}
-body.phone #netBadge{top:auto!important;bottom:4px!important;margin-left:0!important;font-size:10px!important;padding:2px 7px!important;pointer-events:none;opacity:.8}
-body.phone #hint{font-size:14px;top:56%}
-body.phone #msg{font-size:min(50px,7.4vw);line-height:1.05;letter-spacing:1px;padding:0 15vw 20vh}body.phone #msg small{font-size:18px;line-height:1.2;margin-top:4px}
-body.phone .ov{padding:8px;gap:10px;align-items:flex-start;overflow:auto}
-body.phone .side{max-width:none;width:100%;font-size:15px}
-body.phone .side h2{font-size:28px}
-body.phone #pause .side,body.phone #shop .side{max-width:none;width:min(560px,100%)}
-body.phone .shopit{font-size:15px;padding:6px 10px;margin:4px 0}
-body.phone .shopit b{font-size:17px}
-body.phone .shopit button{font-size:14px;padding:6px 10px}
-body.phone button{font-size:15px;padding:8px 12px}
-body.phone #mapwrap{flex:0 0 auto}
-body.phone #bigmap{width:min(92vh,58vw);height:min(92vh,58vw)}
-body.phone #mapov .side{width:auto;flex:1 1 200px;max-height:92vh;overflow:auto}
-body.phone #start{padding:14px 18px;align-items:flex-start;overflow:auto}
-body.phone #logo{font-size:54px;line-height:.95}body.phone #logo span{font-size:15px}
-body.phone #start p{font-size:14px}
-body.phone #roles .side{max-height:96dvh}
+body.phone #tbWeap{right:14px!important;top:auto!important;bottom:144px!important}
+body.phone #tbNitro{right:154px!important;top:auto!important;bottom:84px!important}
+body.phone #tbMap,body.phone #tbRadio,body.phone #tbPause,body.phone #tbHorn,body.phone #tbCam,body.phone #tbPhone{top:6px!important;right:auto!important;margin:0!important}
+body.phone #tbMap{left:calc(50% - 142px)!important}body.phone #tbRadio{left:calc(50% - 94px)!important}body.phone #tbPause{left:calc(50% - 46px)!important}body.phone #tbHorn{left:calc(50% + 2px)!important}body.phone #tbCam{left:calc(50% + 50px)!important}body.phone #tbPhone{left:calc(50% + 98px)!important}
+body.phone #tbase{width:112px;height:112px;margin:-56px 0 0 -56px}body.phone #tknob{width:48px;height:48px;margin:-24px 0 0 -24px}
+body.phone #tr{gap:3px}body.phone #board{height:26px;font-size:14px}body.phone #board>div{padding:0 6px}body.phone #money{font-size:15.5px}
+body.phone #job{font-size:12.5px;line-height:1.15;max-width:170px;padding:3px 7px}body.phone #stars{font-size:12px;padding:4px 6px}body.phone #stars svg.i{width:13px;height:13px}
+body.phone #weapon{bottom:auto;top:104px;font-size:13px;background:var(--pane);border-radius:4px;padding:4px 8px}body.phone #ammo{font-size:18px}
+body.phone #speed{bottom:auto;top:84px;font-size:28px;padding:4px 8px}body.phone #speed small{font-size:13px;margin-left:3px}
+body.phone .bar{width:9px;padding:2px;left:calc(100% + 7px)}body.phone #arb{left:calc(100% + 20px)}
+body.phone #area{padding:5px 10px 6px;max-width:190px;bottom:calc(var(--m) + var(--mh) + 9px)}body.phone #aname{font-size:12px}body.phone #street{font-size:15.5px}
+body.phone #tc{top:55px;gap:4px;left:28vw;right:26vw}
+body.phone #obj{position:static;transform:none;max-width:100%;font-size:14.5px;line-height:1.2;padding:4px 10px}
+body.phone #timer{font-size:21px;padding:3px 10px}body.phone #radio{font-size:15px;padding:3px 10px;white-space:nowrap}body.phone #radio small{display:inline;font-size:13px;margin-left:6px}
+body.phone #netBadge{font-size:11px;max-width:27vw;top:5px;padding:2px 7px}
+body.phone #toast{top:26px;max-width:min(290px,27vw);padding:7px 10px;font-size:13px;line-height:1.25}
+body.phone.menu #toast{left:50%;right:auto;top:8px;bottom:auto;transform:translateX(-50%);max-width:36vw}
+body.phone #hint{font-size:14px;bottom:10px;padding:5px 10px;max-width:250px;white-space:normal;text-align:center}
+body.phone #msg{padding-top:54px}body.phone #msg span{font-size:min(30px,4.2vw);padding:14px 20px 12px;max-width:43vw;background:rgba(20,17,15,.95)}body.phone #msg small{font-size:15px;margin-top:5px;padding-top:6px}
+body.phone #vTalk{top:88px;font-size:12px;padding:3px 8px}body.phone #jailBadge{top:58px;font-size:14px}body.phone #taghud{font-size:14px;bottom:44px;padding:4px 10px}
+body.phone #rchud,body.phone #cwhud{font-size:14px;bottom:auto;top:118px;padding:4px 8px;gap:8px}body.phone #rchud.run,body.phone #cwhud.run{top:102px;padding:3px 10px}
+body.phone #nitroBar{top:112px;bottom:auto;width:70px;height:6px}
+body.phone .ov{padding:6px max(6px,env(safe-area-inset-right)) 6px max(6px,env(safe-area-inset-left));gap:8px;align-items:stretch}
+body.phone .side{max-width:none;max-height:none;padding-top:8px;font-size:15.5px;border-radius:5px}
+body.phone .side h2,body.phone #profile h2{margin:0 130px 9px 12px;padding:9px 14px;font-size:20px}body.phone .bd{padding:0 12px 12px;flex:1}
+body.phone #xClose{top:14px;right:calc(max(6px,env(safe-area-inset-right)) + 8px);font-size:15px;min-height:44px;padding:6px 12px}body.phone .side h2{min-height:38px}
+body.phone button{font-size:16px;padding:8px 12px}body.phone button.main{font-size:19px;min-height:48px}
+body.phone .shopit{font-size:16px;min-height:52px;padding:4px 4px 4px 12px}body.phone .shopit small{font-size:13.5px;line-height:1.2}body.phone .shopit>span:last-child b{font-size:17px}body.phone .shopit button{font-size:14px}
+body.phone .tel .shopit{padding-left:44px;min-height:56px}body.phone .tel .shopit>span:first-child>svg.i:first-child{left:11px;width:23px;height:23px;margin-top:-11.5px}body.phone .tel .shopit>span:first-child b{font-size:17px}body.phone .tel .shopit button{font-size:12px;padding:6px}
+body.phone #bigmap{width:min(calc(100vh - 16px),52vw);height:min(calc(100vh - 16px),52vw)}body.phone #mapwrap{align-self:center}body.phone #mapov .side{flex:1 1 200px;width:auto}
+body.phone #pause .bd{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4px 16px}body.phone #pause .btns{gap:7px;grid-row:1/3}body.phone #pause .btns button:not(.main){font-size:14.5px}body.phone .stat{padding:3px 0}
+body.phone #roles .btns{bottom:-12px;margin:0 -12px -12px;padding:8px 12px}
+body.phone #start{padding:12px max(18px,env(safe-area-inset-left));background:linear-gradient(90deg,rgba(20,17,15,.94) 0,rgba(20,17,15,.88) 68%,rgba(20,17,15,.1) 98%)}body.phone #start .in{max-width:min(470px,66vw)}
+body.phone #logo{font-size:44px;padding:11px 26px 12px;margin-bottom:10px;border-radius:7px;box-shadow:inset 0 0 0 3px var(--blue),inset 0 0 0 5px rgba(255,255,255,.92),0 2px 10px rgba(0,0,0,.5)}body.phone #logo span{font-size:13px;margin-top:7px}body.phone #logo:before,body.phone #logo:after{width:5px;height:5px}body.phone #logo:before{left:11px}body.phone #logo:after{right:11px}
+body.phone #start p{font-size:14.5px;order:3;margin:4px 0 10px}body.phone #start .btns{gap:7px;margin-bottom:8px}body.phone #start #play{min-height:50px;font-size:23px}body.phone #start .btns button:not(#play){font-size:13.5px;letter-spacing:.01em;padding:6px 8px}body.phone #hraci{order:2;margin-bottom:4px;font-size:15px}body.phone #start .note{order:4;font-size:13px}body.phone #start .nof{order:2;margin-bottom:8px}
+/* foto režim */
+#foto{display:none;position:fixed;inset:0;z-index:60}body.foto #foto{display:block}body.foto>*:not(canvas):not(#foto):not(script):not(style){visibility:hidden!important}
+#fotoDrag,#fotoTint,#fotoFlash{position:absolute;inset:0}#fotoDrag{touch-action:none;cursor:grab}#fotoTint,#fotoFlash{pointer-events:none}#fotoFlash{background:#fff;opacity:0}
+#fotoBar{position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 max(10px,env(safe-area-inset-left))}
+#fotoBar button{font-size:16px;padding:10px 14px;min-width:44px}#fotoBar button.alt{background:rgba(20,17,15,.82)}
+#fotoTask,#fotoMsg{position:absolute;left:50%;transform:translateX(-50%);background:rgba(20,17,15,.82);font:600 16px/1.3 var(--f);padding:8px 14px;border-radius:4px;pointer-events:none;text-align:center;max-width:92vw}
+#fotoTask{top:max(12px,env(safe-area-inset-top))}#fotoTask.ok{background:rgba(30,86,48,.92)}#fotoMsg{top:calc(max(14px,env(safe-area-inset-top)) + 44px);opacity:0;transition:opacity .3s}
 </style>
 </head>
 <body>
 <div id="loading">NAČÍTÁM DVŮR KRÁLOVÉ…<small id="lmsg">stavím ulice a domy</small></div>
 <canvas id="gl"></canvas>
 <div id="dmg"></div>
-<style>
-#foto{display:none;position:fixed;inset:0;z-index:60}body.foto #foto{display:block}body.foto>*:not(canvas):not(#foto):not(script):not(style){visibility:hidden!important}
-#fotoDrag,#fotoTint,#fotoFlash{position:absolute;inset:0}#fotoDrag{touch-action:none;cursor:grab}#fotoTint,#fotoFlash{pointer-events:none}#fotoFlash{background:#fff;opacity:0}
-#fotoBar{position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 max(10px,env(safe-area-inset-left))}
-#fotoBar button{font:700 15px 'Barlow Condensed',sans-serif;color:#fff;background:rgba(15,16,18,.82);border:2px solid #000;border-radius:10px;padding:10px 13px;min-height:44px;min-width:44px;cursor:pointer}#fotoBar #fotoSave{background:#f3c22b;color:#111}#fotoBar #fotoEnd{background:#d8362a}
-#fotoTask{position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:92vw;background:rgba(15,16,18,.8);color:#fff;font:600 15px 'Barlow Condensed',sans-serif;padding:6px 12px;border-radius:8px;pointer-events:none;text-align:center}#fotoTask.ok{background:rgba(24,110,50,.9)}#fotoMsg{text-align:center;position:absolute;top:calc(max(14px,env(safe-area-inset-top)) + 42px);left:50%;transform:translateX(-50%);background:rgba(15,16,18,.85);color:#fff;font:600 16px 'Barlow Condensed',sans-serif;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .3s;pointer-events:none}
-</style>
-<div id="foto"><div id="fotoTint"></div><div id="fotoDrag"></div><div id="fotoFlash"></div><div id="fotoTask"></div><div id="fotoMsg"></div><div id="fotoBar"><button id="fotoPose"></button><button id="fotoFil"></button><button id="fotoOut" aria-label="Oddálit">➖</button><button id="fotoIn" aria-label="Přiblížit">➕</button><button id="fotoSave">📸 VYFOTIT</button><button id="fotoEnd">✕ ZPĚT</button></div></div>
+<div id="foto"><div id="fotoTint"></div><div id="fotoDrag"></div><div id="fotoFlash"></div><div id="fotoTask"></div><div id="fotoMsg"></div><div id="fotoBar"><button id="fotoPose" class="alt"></button><button id="fotoFil" class="alt"></button><button id="fotoOut" class="alt" aria-label="Oddálit">−</button><button id="fotoIn" class="alt" aria-label="Přiblížit">+</button><button id="fotoSave"><svg class="i" aria-hidden="true"><use href="#i-cam"/></svg> VYFOTIT</button><button id="fotoEnd" class="alt"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg> ZPĚT</button></div></div>
 <div id="hud">
-  <div id="tr" class="out"><div id="clock">12:00</div><div id="job"></div><div id="weapon"><span id="ammo"></span><div id="wicon">PĚSTI</div></div><div id="money">0 Kč</div><div id="gems">💎 0</div><div id="stars"></div></div>
-  <div id="mmw"><canvas id="mm" width="440" height="440"></canvas><div class="bar" id="hpb"><i></i></div><div class="bar" id="arb"><i></i></div></div>
-  <div id="area" class="out"><div id="aname"></div><div id="street"></div></div>
-  <div id="speed" class="out"><span id="kmh">0</span><small>km/h</small></div>
-  <div id="obj" class="out"></div>
-  <div id="timer" class="out"></div>
-  <div id="radio" class="out"><span id="rname"></span><small id="rsub"></small></div>
+  <div id="tr"><div id="board"><div id="clock">12:00</div><div id="money">0 Kč</div><div id="gems">0</div></div><div id="job"></div><div id="stars"></div></div>
+  <div id="weapon"><span id="wicon">PĚSTI</span><span id="ammo"></span></div>
+  <div id="mmw"><canvas id="mm" width="440" height="352"></canvas><div class="bar" id="hpb"><i></i></div><div class="bar" id="arb"><i></i></div></div>
+  <div id="area"><div id="aname"></div><div id="street"></div></div>
+  <div id="speed"><span id="kmh">0</span><small>km/h</small></div>
+  <div id="tc"><div id="timer"></div><div id="obj"></div><div id="radio"><span id="rname"></span><small id="rsub"></small></div></div>
   <div id="toast"></div>
   <div id="cross"></div>
-  <div id="hint" class="out"></div>
+  <div id="hint"></div>
   <div id="msg" class="out"><span id="msgt"></span></div>
 </div>
-<div id="rotate"><i>📱</i><b>OTOČ TELEFON NA ŠÍŘKU</b><span>DKNL City se hraje s telefonem otočeným na šířku.</span></div>
+<div id="rotate"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><b>OTOČ TELEFON NA ŠÍŘKU</b><span>DKNL City se hraje s telefonem otočeným na šířku.</span></div>
 <div id="touch">
   <div id="tlook"></div>
   <div id="tstick"><div id="tbase"><div id="tknob"></div></div></div>
@@ -286,8 +306,8 @@ body.phone #roles .side{max-height:96dvh}
   <div class="tb sm" id="tbWeap" data-i="gun" style="right:22px;top:200px">ZBRAŇ</div>
   <div class="tb sm" id="tbMap" data-i="map" style="right:22px;top:270px">MAPA</div>
   <div class="tb sm" id="tbRadio" data-i="radio" style="right:90px;top:270px">RÁDIO</div>
-  <div class="tb sm" id="tbVoice" style="left:50%;margin-left:-32px;top:auto;bottom:14px;display:none;background:rgba(40,170,80,.6)">🎤</div>
-  <div class="tb sm" id="tbNitro" data-i="nitro" style="right:158px;top:200px;display:none;background-color:rgba(31,107,255,.55)">NITRO</div>
+  <div class="tb sm" id="tbVoice" style="left:50%;margin-left:-32px;top:auto;bottom:14px;display:none;background:rgba(43,122,69,.8)"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></div>
+  <div class="tb sm" id="tbNitro" data-i="nitro" style="right:158px;top:200px;display:none;">NITRO</div>
   <div class="tb sm" id="tbHorn" data-i="horn" style="right:90px;top:200px">TÚÚ</div>
   <div class="tb sm" id="tbCam" data-i="cam" style="right:158px;top:270px">KAMERA</div>
   <div class="tb sm" id="tbPhone" data-i="phone" style="right:226px;top:270px">TEL</div>
@@ -296,9 +316,11 @@ body.phone #roles .side{max-height:96dvh}
 <div id="shop" class="ov">
   <div class="side">
     <h2 id="shopTitle">PAŠERÁK</h2>
+    <div class="bd">
     <p id="shopSub">„Nic jsi neviděl, jasný? Hotovost předem.“</p>
     <div id="shopList"></div>
     <div class="btns"><button id="shopClose">ODEJÍT</button></div>
+    </div>
   </div>
 </div>
 <div id="editp">
@@ -317,14 +339,14 @@ body.phone #roles .side{max-height:96dvh}
 </div>
 <div id="fade"></div>
 <div id="profile"><div class="in">
-  <h2>👤 PROFIL A ULOŽENÍ</h2>
+  <h2>PROFIL A ULOŽENÍ</h2>
   <div id="profInfo"></div>
   <label>Přezdívka</label><input id="profNick" maxlength="16" placeholder="např. Pepa z Podharti">
-  <h3>📲 Přenést na jiné zařízení</h3>
+  <h3>Přenést na jiné zařízení</h3>
   <div><small>Obě zařízení musí být zapnutá a na internetu. Kód nikomu neposílej: kdo ho má, může si tvoji hru zkopírovat.</small></div>
-  <button id="xfSend">UKÁZAT KÓD</button><div id="xfOut"></div>
-  <div class="xfrow"><input id="xfIn" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KÓD" aria-label="Kód z druhého zařízení"><button id="xfGo">PŘENÉST SEM</button></div>
-  <h3>💾 Záloha do souboru</h3>
+  <button id="xfSend" class="alt">UKÁZAT KÓD</button><div id="xfOut"></div>
+  <div class="xfrow"><input id="xfIn" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KÓD" aria-label="Kód z druhého zařízení"><button id="xfGo" class="alt">PŘENÉST SEM</button></div>
+  <h3>Záloha do souboru</h3>
   <button id="profFile" class="alt">STÁHNOUT ZÁLOHU</button><button id="profFileIn" class="alt">NAHRÁT ZÁLOHU</button><input id="profPick" type="file" accept=".txt,text/plain" style="display:none">
   <button id="profBack" class="alt">VRÁTIT PŘEDCHOZÍ HRU</button>
   <details><summary>Dlouhý kód (bez internetu)</summary>
@@ -333,15 +355,15 @@ body.phone #roles .side{max-height:96dvh}
   <label>Načíst hru z kódu</label><textarea id="profIn" placeholder="Vlož kód začínající DKNL1-"></textarea>
   <button id="profLoad" class="alt">NAČÍST</button></details>
   <div id="profAsk"></div>
-  <div id="profMsg" style="color:#7fd7ff;min-height:18px"></div>
+  <div id="profMsg"></div>
   <button id="profClose" class="alt">ZAVŘÍT</button>
 </div></div>
 <div id="start">
   <div class="in">
-    <h1 id="logo" style="margin:0;font-weight:400">DKNL<span>CITY · DVŮR KRÁLOVÉ</span></h1>
+    <h1 id="logo">DKNL<span>CITY · DVŮR KRÁLOVÉ</span></h1>
     <p>Město na Labi, safari za humny a policie, která nespí. Vyber si, kým budeš – žák (vybereš si školu), taxikář, řidič autobusu, policista, záchranář, pivovarník, kurýr nebo zločinec. Ve všední dny tě čeká škola nebo práce, a kdo nechodí, má průšvih.</p>
-    <div class="btns"><button id="play">HRÁT</button><button id="newg" class="alt" style="display:none">NOVÁ HRA</button><button id="qual" class="alt">GRAFIKA: VYSOKÁ</button><button id="prof" class="alt">👤 PROFIL / ULOŽENÍ</button><button id="dcBtn" class="dc" title="Otevře Discord server DKNL City (Discord je od 13 let)">💬 PŘIPOJIT K DISCORDU</button></div>
-    <div id="hraci" style="display:none;margin:-8px 0 16px;color:#fac41c;font-weight:700"></div>
+    <div class="btns"><button id="play">HRÁT</button><button id="newg" class="alt" style="display:none">NOVÁ HRA</button><button id="qual" class="alt">GRAFIKA: VYSOKÁ</button><button id="prof" class="alt"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg> PROFIL / ULOŽENÍ</button><button id="dcBtn" class="dc" title="Otevře Discord server DKNL City (Discord je od 13 let)"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg> PŘIPOJIT K DISCORDU</button></div>
+    <div id="hraci" style="display:none"></div>
     <div class="ctr">
       <div><span class="k">W A S D</span> pohyb / řízení</div><div><span class="k">MYŠ</span> rozhlížení, míření</div>
       <div><span class="k">F</span> nastoupit / vystoupit</div><div><span class="k">LMB</span> střelba / úder</div>
@@ -351,40 +373,49 @@ body.phone #roles .side{max-height:96dvh}
       <div><span class="k">H</span> klakson</div><div><span class="k">C</span> kamera</div>
       <div><span class="k">ESC</span> pauza</div><div><span class="k">E</span> rozhovor / mise</div>
     </div>
-    <div class="note"><b>DKNL</b> je zkratka pro Dvůr Králové nad Labem a DKNL City je 3D hra z tohohle města. Celé město Dvůr Králové nad Labem a okolí až po Vítěznou podle skutečné mapy – přes 8 700 budov, skutečné kopce, všechny ulice, obchody, školy i ZOO. Do budov se dá vejít (<b>E</b> u dveří). Mapová data © přispěvatelé OpenStreetMap (ODbL), výšková data: Terrain Tiles (Mapzen/AWS). 3D grafika: three.js, online: PeerJS (MIT), 3D postavy: Quaternius, textury: ambientCG (CC0).<br><b>Neoficiální hra od fanouška.</b> Není spojená s městem Dvůr Králové nad Labem, ZOO ani s žádnou firmou. Postavy, příběh, obchody, banky a značky aut jsou vymyšlené, podobnost se skutečnými lidmi nebo firmami je náhodná.</div>
+    <div class="note nof"><b>Neoficiální hra od fanouška.</b> Není spojená s městem Dvůr Králové nad Labem, ZOO ani s žádnou firmou. Postavy, příběh, obchody, banky a značky aut jsou vymyšlené, podobnost se skutečnými lidmi nebo firmami je náhodná.</div>
+    <div class="note"><b>DKNL</b> je zkratka pro Dvůr Králové nad Labem a DKNL City je 3D hra z tohohle města. Celé město Dvůr Králové nad Labem a okolí až po Vítěznou podle skutečné mapy – přes 8 700 budov, skutečné kopce, všechny ulice, obchody, školy i ZOO. Do budov se dá vejít (<b>E</b> u dveří). Mapová data © přispěvatelé OpenStreetMap (ODbL), výšková data: Terrain Tiles (Mapzen/AWS). 3D grafika: three.js, online: PeerJS (MIT), hlasy postav jsou počítačové: <a href="https://huggingface.co/rhasspy/piper-voices" target="_blank" rel="noopener">Piper</a>, hlas jirka (CC0) a kasandra od Ondřeje Šimka (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, upraveno), 3D postavy: Quaternius, textury: ambientCG (CC0).</div>
   </div>
 </div>
 <div id="mapov" class="ov">
-  <div id="mapwrap"><canvas id="bigmap" width="1024" height="1024"></canvas><div id="mzoom"><button id="mzin" class="alt">+</button><button id="mzout" class="alt">−</button><button id="mzclose">✕</button></div></div>
+  <div id="mapwrap"><canvas id="bigmap" width="1024" height="1024"></canvas><div id="mzoom"><button id="mzin" class="alt">+</button><button id="mzout" class="alt">−</button><button id="mzclose" aria-label="Zavřít mapu"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div></div>
   <div class="side">
     <h2>MAPA</h2>
-    <p><b>KAM?</b> Ťukni na místo v seznamu (najde nejbližší) nebo na ikonku v mapě – GPS tě tam dovede <b style="color:#c89bff">fialovou čarou</b>. Mapu posuneš tažením, + / − přiblížíš.</p>
+    <div class="bd">
+    <p><b>KAM?</b> Ťukni na místo v seznamu (najde nejbližší) nebo na ikonku v mapě – GPS tě tam dovede <b style="color:#c9a8f0">fialovou čarou</b>. Mapu posuneš tažením, + / − přiblížíš.</p>
     <div id="mapLeg"></div>
     <p><span class="k">M</span> zavřít</p>
+    </div>
   </div>
 </div>
 <div id="roles" class="ov">
   <div class="side">
     <h2 id="rolesTitle">KÝM BUDEŠ?</h2>
+    <div class="bd">
     <p id="rolesSub">Vyber si roli. Ve všední dny (Po–Pá) máš povinnosti – žák musí do školy, ostatní do práce. Kdo nechodí, má průšvih. Zločinec žádné povinnosti nemá, ale nikdo mu nic neplatí.</p>
     <div id="roleList"></div>
-    <div id="lookRow"><span>Vzhled:</span><button id="lkM" class="alt">KLUK / MUŽ</button><button id="lkF" class="alt">HOLKA / ŽENA</button><button id="lkR" class="alt">JINÝ VZHLED 🎲</button></div>
+    <div id="lookRow"><span>Vzhled:</span><button id="lkM" class="alt">KLUK / MUŽ</button><button id="lkF" class="alt">HOLKA / ŽENA</button><button id="lkR" class="alt">JINÝ VZHLED <svg class="i" aria-hidden="true"><use href="#i-dice"/></svg></button></div>
     <div class="btns"><button id="roleOk">ZAČÍT</button><button id="roleCancel" class="alt">ZPĚT</button></div>
+    </div>
   </div>
 </div>
 <div id="quiz" class="ov">
   <div class="side">
-    <h2 id="quizH" style="font-size:30px">ZKOUŠENÍ</h2>
+    <h2 id="quizH">ZKOUŠENÍ</h2>
+    <div class="bd">
     <div id="quizQ"></div>
     <div id="quizA"></div>
     <p class="note">Klávesy 1–3 nebo ťukni na odpověď.</p>
+    </div>
   </div>
 </div>
 <div id="pause" class="ov">
   <div class="side">
     <h2>PAUZA</h2>
+    <div class="bd">
+    <div class="btns"><button id="resume" class="main">POKRAČOVAT</button><button id="pqual" class="alt">GRAFIKA</button><button id="prole" class="alt">ROLE A VZHLED</button><button id="pgig" class="alt">BRIGÁDY</button><button id="pskin" class="alt">SKINY <svg class="i" aria-hidden="true"><use href="#i-gem"/></svg></button><button id="pzk" class="alt">ŽÁKOVSKÁ</button><button id="pcar" class="alt">MOJE AUTO</button><button id="pnet" class="alt">ONLINE HRA</button><button id="pdc" class="dc" title="Otevře Discord server DKNL City (Discord je od 13 let)"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg> DISCORD</button><button id="pedit" class="alt">ADMIN</button></div>
     <div id="stats"></div>
-    <div class="btns"><button id="resume">POKRAČOVAT</button><button id="pqual" class="alt">GRAFIKA</button><button id="prole" class="alt">ROLE A VZHLED</button><button id="pgig" class="alt">BRIGÁDY</button><button id="pskin" class="alt">SKINY 💎</button><button id="pzk" class="alt">ŽÁKOVSKÁ</button><button id="pcar" class="alt">MOJE AUTO</button><button id="pnet" class="alt">ONLINE HRA</button><button id="pdc" class="dc" title="Otevře Discord server DKNL City (Discord je od 13 let)">💬 DISCORD</button><button id="pedit" class="alt">ADMIN</button></div>
+    </div>
   </div>
 </div>
 <script src="lib/three.min.js"></script>
@@ -397,15 +428,15 @@ body.phone #roles .side{max-height:96dvh}
 <script src="lib/ShaderPass.js"></script>
 <script src="lib/UnrealBloomPass.js"></script>
 <script src="lib/BufferGeometryUtils.js"></script>
-<script src="js/mapdata.js?v=202612232102"></script>
-<script src="js/terrain.js?v=202612232102"></script>
-<script src="js/addr.js?v=202612232102"></script>
-<script src="js/world.js?v=202612232102"></script>
-<script src="js/phototex.js?v=202612232102"></script>
-<script src="js/build.js?v=202612232102"></script>
-<script src="js/entities.js?v=202612232102"></script>
-<script src="js/audio.js?v=202612232102"></script>
-<script src="js/interiors.js?v=202612232102"></script>
-<script src="js/game.js?v=202612232102"></script>
+<script src="js/mapdata.js?v=202612240421"></script>
+<script src="js/terrain.js?v=202612240421"></script>
+<script src="js/addr.js?v=202612240421"></script>
+<script src="js/world.js?v=202612240421"></script>
+<script src="js/phototex.js?v=202612240421"></script>
+<script src="js/build.js?v=202612240421"></script>
+<script src="js/entities.js?v=202612240421"></script>
+<script src="js/audio.js?v=202612240421"></script>
+<script src="js/interiors.js?v=202612240421"></script>
+<script src="js/game.js?v=202612240421"></script>
 </body>
 </html>
