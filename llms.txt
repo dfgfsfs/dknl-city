@@ -11,6 +11,7 @@ In English: DKNL City is a free open-world 3D browser game set in the Czech town
 
 ## Odkazy
 
+- [O hře a autorovi](https://dfgfsfs.github.io/dknl-city/o-hre/)
 - [Hrát hru](https://dfgfsfs.github.io/dknl-city/)
 - [Zdroj na GitHubu](https://github.com/dfgfsfs/dknl-city)
 - [Discord a Instagram](https://dfgfsfs.github.io/dknl-city/odkazy/)

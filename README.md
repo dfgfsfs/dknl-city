@@ -6,6 +6,8 @@
 
 **Hrát:** https://dfgfsfs.github.io/dknl-city/
 
+**O hře a autorovi:** https://dfgfsfs.github.io/dknl-city/o-hre/
+
 - Na PC: WASD, myš, E mluvit/vstoupit, F auto, M mapa, T telefon, P pauza.
 - Na iPadu a mobilu: dotykové ovládání (mobil na šířku).
 
