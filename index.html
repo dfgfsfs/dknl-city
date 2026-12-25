@@ -241,6 +241,15 @@ body.phone #tbWeap{right:14px!important;top:auto!important;bottom:144px!importan
 body.phone #tbNitro{right:154px!important;top:auto!important;bottom:84px!important}
 body.phone #tbMap,body.phone #tbRadio,body.phone #tbPause,body.phone #tbHorn,body.phone #tbCam,body.phone #tbPhone{top:6px!important;right:auto!important;margin:0!important}
 body.phone #tbMap{left:calc(50% - 142px)!important}body.phone #tbRadio{left:calc(50% - 94px)!important}body.phone #tbPause{left:calc(50% - 46px)!important}body.phone #tbHorn{left:calc(50% + 2px)!important}body.phone #tbCam{left:calc(50% + 50px)!important}body.phone #tbPhone{left:calc(50% + 98px)!important}
+.tb[data-i=gas]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M5 13l7-7 7 7M5 20l7-7 7 7%22/%3E%3C/svg%3E")}
+.tb[data-i=stop]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M5 11l7 7 7-7M5 5h14%22/%3E%3C/svg%3E")}
+/* v autě: velké pedály vpravo dole, ostatní tlačítka kolem nich */
+#tbGas,#tbBrk{display:none}body.drv #tbGas,body.drv #tbBrk{display:grid}body.drv #tbTalk{display:none}
+body.drv #tbGas{right:22px;bottom:34px;width:118px;height:118px;font-size:17px;padding-bottom:18px;background-color:rgba(31,99,55,.8)}body.drv #tbBrk{right:154px;bottom:34px;width:94px;height:94px;font-size:15px;padding-bottom:13px;background-color:rgba(122,40,28,.8)}
+body.drv #tbJump{right:164px!important;bottom:142px!important}body.drv #tbCar{right:264px!important;bottom:40px!important}body.drv #tbFire{right:33px!important;bottom:166px!important}body.drv #tbAim{right:252px!important;bottom:142px!important}
+body.phone.drv #tbGas{right:12px;bottom:10px;width:92px;height:92px;font-size:13px;padding-bottom:13px}body.phone.drv #tbBrk{right:112px;bottom:10px;width:74px;height:74px;font-size:12px;padding-bottom:9px}
+body.phone.drv #tbJump{right:122px!important;bottom:92px!important}body.phone.drv #tbCar{right:196px!important;bottom:12px!important}body.phone.drv #tbFire{right:23px!important;bottom:110px!important}body.phone.drv #tbAim{right:184px!important;bottom:76px!important}body.phone.drv #tbWeap{right:104px!important;bottom:154px!important}body.phone.drv #tbNitro{right:36px!important;bottom:188px!important}
+#bigmap{touch-action:none}
 body.phone #tbase{width:112px;height:112px;margin:-56px 0 0 -56px}body.phone #tknob{width:48px;height:48px;margin:-24px 0 0 -24px}
 body.phone #tr{gap:3px}body.phone #board{height:26px;font-size:14px}body.phone #board>div{padding:0 6px}body.phone #money{font-size:15.5px}
 body.phone #job{font-size:12.5px;line-height:1.15;max-width:170px;padding:3px 7px}body.phone #stars{font-size:12px;padding:4px 6px}body.phone #stars svg.i{width:13px;height:13px}
@@ -306,6 +315,8 @@ body.phone #start p{font-size:14.5px;order:3;margin:4px 0 10px}body.phone #start
   <div class="tb" id="tbAim" data-i="aim" style="right:22px;bottom:150px">MÍŘIT</div>
   <div class="tb" id="tbJump" data-i="jump" style="right:22px;bottom:50px">SKOK</div>
   <div class="tb" id="tbCar" data-i="car" style="right:230px;bottom:40px">AUTO</div>
+  <div class="tb" id="tbGas" data-i="gas">PLYN</div>
+  <div class="tb" id="tbBrk" data-i="stop">BRZDA</div>
   <div class="tb" id="tbTalk" data-i="talk" style="right:118px;bottom:150px">MLUVIT</div>
   <div class="tb sm" id="tbWeap" data-i="gun" style="right:22px;top:200px">ZBRAŇ</div>
   <div class="tb sm" id="tbMap" data-i="map" style="right:22px;top:270px">MAPA</div>
@@ -434,15 +445,15 @@ body.phone #start p{font-size:14.5px;order:3;margin:4px 0 10px}body.phone #start
 <script src="lib/ShaderPass.js"></script>
 <script src="lib/UnrealBloomPass.js"></script>
 <script src="lib/BufferGeometryUtils.js"></script>
-<script src="js/mapdata.js?v=202612251038"></script>
-<script src="js/terrain.js?v=202612251038"></script>
-<script src="js/addr.js?v=202612251038"></script>
-<script src="js/world.js?v=202612251038"></script>
-<script src="js/phototex.js?v=202612251038"></script>
-<script src="js/build.js?v=202612251038"></script>
-<script src="js/entities.js?v=202612251038"></script>
-<script src="js/audio.js?v=202612251038"></script>
-<script src="js/interiors.js?v=202612251038"></script>
-<script src="js/game.js?v=202612251038"></script>
+<script src="js/mapdata.js?v=202612251113"></script>
+<script src="js/terrain.js?v=202612251113"></script>
+<script src="js/addr.js?v=202612251113"></script>
+<script src="js/world.js?v=202612251113"></script>
+<script src="js/phototex.js?v=202612251113"></script>
+<script src="js/build.js?v=202612251113"></script>
+<script src="js/entities.js?v=202612251113"></script>
+<script src="js/audio.js?v=202612251113"></script>
+<script src="js/interiors.js?v=202612251113"></script>
+<script src="js/game.js?v=202612251113"></script>
 </body>
 </html>
