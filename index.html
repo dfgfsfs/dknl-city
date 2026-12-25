@@ -165,6 +165,8 @@ body.touch #hint kbd{display:none}body.touch #speed,body.touch #weapon{bottom:au
 .shopit small{display:block;font-weight:500;font-size:16px}.shopit button{font-size:16px;padding:8px 14px;background:rgba(244,239,228,.07);border-color:rgba(244,239,228,.34);color:var(--paper)}
 .shopit button:hover{background:var(--y);border-color:var(--y);color:var(--ink);filter:none}
 .shopit.no>span:first-child{opacity:.6}.kasa{margin:14px 0 0!important}
+/* zkušební kabinka: nabídka vlevo, postava vpravo je vidět */
+.ov.fit{justify-content:flex-start;background:linear-gradient(90deg,rgba(16,13,11,.86) 0,rgba(16,13,11,.7) 44%,rgba(16,13,11,0) 62%)}.fit .side{width:min(560px,55vw)}body.phone .ov.fit .side{max-width:58vw;flex:none;width:58vw}
 /* telefon: dvě řady dlaždic, celá dlaždice je tlačítko */
 .tel .side{max-width:860px}.tel #shopList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tel .kasa{grid-column:1/-1;margin:6px 0 0!important}
 .tel .shopit{margin:0;min-height:66px;padding-left:56px}.tel .shopit>span:first-child>svg.i:first-child{position:absolute;left:15px;top:50%;width:27px;height:27px;margin-top:-13.5px;color:var(--y)}
@@ -385,7 +387,7 @@ body.phone #start p{font-size:14.5px;order:3;margin:4px 0 10px}body.phone #start
       <div><span class="k">F</span> nastoupit / vystoupit</div><div><span class="k">LMB</span> střelba / úder</div>
       <div><span class="k">SHIFT</span> sprint</div><div><span class="k">MEZERNÍK</span> skok / ruční brzda</div>
       <div><span class="k">1–5</span> / kolečko zbraně</div><div><span class="k">RMB</span> přesné míření</div>
-      <div><span class="k">M</span> mapa + GPS</div><div><span class="k">T</span> telefon</div><div><span class="k">O</span> zapálit ohňostroj</div><div><span class="k">K</span> hodit sněhovou kouli</div><div><span class="k">N</span> pes: hledej! / nitro v autě</div><div><span class="k">Q</span> rádio v autě</div>
+      <div><span class="k">M</span> mapa + GPS</div><div><span class="k">T</span> telefon</div><div><span class="k">L</span> gesta a tance</div><div><span class="k">O</span> zapálit ohňostroj</div><div><span class="k">K</span> hodit sněhovou kouli</div><div><span class="k">N</span> pes: hledej! / nitro v autě</div><div><span class="k">Q</span> rádio v autě</div>
       <div><span class="k">H</span> klakson</div><div><span class="k">C</span> kamera</div>
       <div><span class="k">ESC</span> pauza</div><div><span class="k">E</span> rozhovor / mise</div>
     </div>
@@ -445,15 +447,15 @@ body.phone #start p{font-size:14.5px;order:3;margin:4px 0 10px}body.phone #start
 <script src="lib/ShaderPass.js"></script>
 <script src="lib/UnrealBloomPass.js"></script>
 <script src="lib/BufferGeometryUtils.js"></script>
-<script src="js/mapdata.js?v=202612251554"></script>
-<script src="js/terrain.js?v=202612251554"></script>
-<script src="js/addr.js?v=202612251554"></script>
-<script src="js/world.js?v=202612251554"></script>
-<script src="js/phototex.js?v=202612251554"></script>
-<script src="js/build.js?v=202612251554"></script>
-<script src="js/entities.js?v=202612251554"></script>
-<script src="js/audio.js?v=202612251554"></script>
-<script src="js/interiors.js?v=202612251554"></script>
-<script src="js/game.js?v=202612251554"></script>
+<script src="js/mapdata.js?v=202612252203"></script>
+<script src="js/terrain.js?v=202612252203"></script>
+<script src="js/addr.js?v=202612252203"></script>
+<script src="js/world.js?v=202612252203"></script>
+<script src="js/phototex.js?v=202612252203"></script>
+<script src="js/build.js?v=202612252203"></script>
+<script src="js/entities.js?v=202612252203"></script>
+<script src="js/audio.js?v=202612252203"></script>
+<script src="js/interiors.js?v=202612252203"></script>
+<script src="js/game.js?v=202612252203"></script>
 </body>
 </html>
