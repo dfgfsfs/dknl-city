@@ -174,7 +174,7 @@ body.touch #hint kbd{display:none}body.touch #speed,body.touch #weapon{bottom:au
 .tel .shopit button{border-color:transparent;background:none;color:var(--dim);font-size:15px;padding:8px 10px;position:static}.tel .shopit button:after{content:"";position:absolute;inset:0;border-radius:4px}
 .tel .shopit:hover{background:rgba(244,239,228,.13)}.tel .shopit button:active:after{background:rgba(250,196,28,.16)}
 /* mapa */
-#mapwrap{position:relative;flex:none}
+#mapwrap{position:relative;flex:none}#mapTaxi{width:100%;margin:2px 0 10px}#mapTaxi.off{opacity:.55}
 #bigmap{display:block;width:min(calc(100vh - 40px),60vw);height:min(calc(100vh - 40px),60vw);border-radius:4px;box-shadow:0 0 0 2px var(--paper);cursor:crosshair;background:#d9cfb4}
 #mzoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px}#mzoom button{width:48px;height:48px;font-size:28px;padding:0;background:var(--ink);border-color:rgba(244,239,228,.5);color:var(--paper)}
 #mapov .side{max-width:380px}
@@ -402,6 +402,7 @@ body.phone #start p{font-size:14.5px;order:3;margin:4px 0 10px}body.phone #start
     <h2>MAPA</h2>
     <div class="bd">
     <p><b>KAM?</b> Ťukni na místo v seznamu (najde nejbližší) nebo na ikonku v mapě – GPS tě tam dovede <b style="color:#c9a8f0">fialovou čarou</b>. Mapu posuneš tažením, + / − přiblížíš.</p>
+    <button id="mapTaxi" class="alt">TAXI – VYBER CÍL</button>
     <div id="mapLeg"></div>
     <p><span class="k">M</span> zavřít</p>
     </div>
@@ -447,15 +448,15 @@ body.phone #start p{font-size:14.5px;order:3;margin:4px 0 10px}body.phone #start
 <script src="lib/ShaderPass.js"></script>
 <script src="lib/UnrealBloomPass.js"></script>
 <script src="lib/BufferGeometryUtils.js"></script>
-<script src="js/mapdata.js?v=202612262324"></script>
-<script src="js/terrain.js?v=202612262324"></script>
-<script src="js/addr.js?v=202612262324"></script>
-<script src="js/world.js?v=202612262324"></script>
-<script src="js/phototex.js?v=202612262324"></script>
-<script src="js/build.js?v=202612262324"></script>
-<script src="js/entities.js?v=202612262324"></script>
-<script src="js/audio.js?v=202612262324"></script>
-<script src="js/interiors.js?v=202612262324"></script>
-<script src="js/game.js?v=202612262324"></script>
+<script src="js/mapdata.js?v=202612270018"></script>
+<script src="js/terrain.js?v=202612270018"></script>
+<script src="js/addr.js?v=202612270018"></script>
+<script src="js/world.js?v=202612270018"></script>
+<script src="js/phototex.js?v=202612270018"></script>
+<script src="js/build.js?v=202612270018"></script>
+<script src="js/entities.js?v=202612270018"></script>
+<script src="js/audio.js?v=202612270018"></script>
+<script src="js/interiors.js?v=202612270018"></script>
+<script src="js/game.js?v=202612270018"></script>
 </body>
 </html>
