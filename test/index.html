@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>DKNL City – testovací verze</title><meta name="robots" content="noindex,nofollow"><script>window.DKNL_TEST=1</script>
+<meta name="author" content="Josef Hrubý">
+<link rel="icon" type="image/png" href="../ikona.png">
+<link rel="apple-touch-icon" href="../ikona-180.png">
+<meta name="theme-color" content="#0d111c">
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.DK_INST=e})</script>
+<meta name="apple-mobile-web-app-title" content="DKNL City">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VZHLED: klidný český okres – smaltované cedule ulic, jízdní řády, stará vysvědčení.
+   BARVY: teplý inkoust (průhledný podklad), lomená bílá, jediný akcent žlutá #fac41c (hlavní tlačítko, cíl), smaltová modrá na cedule.
+   PÍSMO: Barlow Condensed; podtituly velkých oznámení patkovým kurzívním písmem jako na diplomu.
+   ROZVRŽENÍ: HUD drží okraj --m; mapa + teploměry vlevo dole, tabule s časem a penězi vpravo nahoře, sdělení uprostřed. */
+:root{color-scheme:dark;--ink:#14110f;--pane:rgba(20,17,15,.72);--panel:#1b1714;--row:rgba(244,239,228,.06);--line:rgba(244,239,228,.18);--paper:#f4efe4;--dim:#beb5a6;--y:#fac41c;--blue:#1d4480;--red:#a83224;--g:#c5dba4;--bad:#ff9c88;--m:22px;--sl:22px;--sr:22px;--mw:212px;--mh:170px;
+  --f:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--dip:Georgia,"Times New Roman",serif}
+body.touch{--m:14px;--sl:14px;--sr:14px;--mw:190px;--mh:152px}
+body.phone{--m:8px;--sl:max(8px,calc(env(safe-area-inset-left) - 24px));--sr:max(8px,calc(env(safe-area-inset-right) - 24px));--mw:118px;--mh:94px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--paper);font:500 17px/1.4 var(--f);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;overscroll-behavior:none}
+b{font-weight:800}
+svg.i{width:1.2em;height:1.2em;flex:none;display:inline-block;vertical-align:-.24em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.i-gem{color:#a9cdea}.i-au{color:var(--y)}.i-ag{color:#cfd3d6}.i-cu{color:#cf9365}.i-on{color:#7cbf8c}.i-off,.bad{color:var(--bad)}
+/* smaltovaná cedule: modrý plech s bílou linkou po obvodu */
+.plate,#logo,#area,.side h2,#profile h2,.profov h2,#rotate b,#editp h3{background:var(--blue);color:#fff;border-radius:5px;box-shadow:inset 0 0 0 3px var(--blue),inset 0 0 0 4.5px rgba(255,255,255,.88),0 1px 3px rgba(0,0,0,.5);text-shadow:none}
+/* tlačítka */
+button{display:inline-flex;align-items:center;justify-content:center;gap:.4em;font:800 19px/1.1 var(--f);letter-spacing:.03em;padding:10px 18px;min-height:44px;border:1px solid var(--y);border-radius:5px;background:var(--y);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button.alt,button.dc{background:rgba(244,239,228,.07);border-color:rgba(244,239,228,.34);color:var(--paper);font-weight:600}
+button:hover{filter:brightness(1.12)}button.alt:hover,button.dc:hover{background:rgba(244,239,228,.16)}
+button:active{transform:translateY(1px)}button:disabled{opacity:.5;cursor:default}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.sel{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+button.main{width:100%;min-height:54px;font-size:24px}
+input,textarea{width:100%;background:#0e0c0a;color:var(--paper);border:1px solid var(--line);border-radius:4px;padding:10px;font:600 18px var(--f);min-height:44px;margin:4px 0 10px}
+input[type=checkbox]{width:24px;height:24px;min-height:0;margin:0;flex:none;accent-color:var(--y)}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--paper)}
+label{display:block}label.chk{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 12px;margin:0 0 12px;background:var(--row);border-radius:4px;cursor:pointer}
+kbd,.k{display:inline-block;min-width:1.5em;padding:0 .4em;border-radius:3px;background:var(--paper);color:var(--ink);font:800 .92em/1.45 var(--f);text-align:center;margin:0 2px;text-shadow:none}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(244,239,228,.28);border-radius:4px}::-webkit-scrollbar-track{background:transparent}
+/* ===== dotykové ovládání ===== */
+#touch{position:fixed;inset:0;display:none;pointer-events:none;z-index:5}
+body.touch.playing #touch{display:block}body.touch.menu #touch{display:none}
+#tlook{position:absolute;left:38%;right:0;top:0;bottom:0;pointer-events:auto}
+#tstick{position:absolute;left:0;top:28%;width:38%;bottom:0;pointer-events:auto}
+body.phone #tstick{top:18%;width:45%}
+#tbase{position:fixed;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:1.5px solid rgba(244,239,228,.5);background:rgba(20,17,15,.22);display:none;pointer-events:none;z-index:3}
+#tbase.rest{opacity:.6}
+#tknob{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(244,239,228,.6);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.tb{position:absolute;pointer-events:auto;width:74px;height:74px;border-radius:50%;border:1.5px solid rgba(244,239,228,.42);background:var(--ic,none) 50% 20%/42% no-repeat rgba(20,17,15,.6);color:#fff;font:800 14px/1.05 var(--f);display:grid;place-items:center;text-align:center;-webkit-tap-highlight-color:transparent}
+.tb.on,.tb:active{background-color:rgba(29,68,128,.92);border-color:#fff}
+.tb.big{width:96px;height:96px;font-size:17px;background-color:rgba(122,40,28,.72)}
+.tb.sm{width:58px;height:58px;font-size:13px}
+.tb[data-i]{align-content:end;padding-bottom:9px;font-size:12px;line-height:.9;text-shadow:0 1px 2px #000}.tb.big[data-i]{font-size:15px}.tb.sm[data-i]{font-size:11px;padding-bottom:7px}.tb[data-i=pause]{font-size:0;background-position:50% 50%}
+.tb svg.i{width:26px;height:26px}
+.tb[data-i=fire]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23fff%22 d=%22M8 21V10c0-4 2-7 4-8 2 1 4 4 4 8v11z%22/%3E%3Cpath stroke=%22%230008%22 d=%22M8 17h8%22/%3E%3C/svg%3E")}
+.tb[data-i=aim]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cg fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%226%22/%3E%3Cpath d=%22M12 2v5M12 17v5M2 12h5M17 12h5%22/%3E%3C/g%3E%3C/svg%3E")}
+.tb[data-i=jump]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M12 20V5M5 12l7-7 7 7%22/%3E%3C/svg%3E")}
+.tb[data-i=brake]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cg fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%226%22/%3E%3Cpath d=%22M12 9v3.5M12 15.2v.1M4.5 5a10 10 0 0 0 0 14M19.5 5a10 10 0 0 1 0 14%22/%3E%3C/g%3E%3C/svg%3E")}
+.tb[data-i=car]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cg fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 11l2-5h10l2 5M3 11h18v6H3zM6 17v2.5M18 17v2.5M6.5 14h1.5M16 14h1.5%22/%3E%3C/g%3E%3C/svg%3E")}
+.tb[data-i=exit]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M10 4H4v16h6M9 12h12M17 8l4 4-4 4%22/%3E%3C/svg%3E")}
+.tb[data-i=talk]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M4 4h16v11h-9l-5 5v-5H4z%22/%3E%3C/svg%3E")}
+.tb[data-i=hand]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M9 13V5a1.6 1.6 0 0 1 3.2 0v5.5l5.3 1.2c1 .2 1.7 1.100 1.500 2.100l-.8 4.600a3 3 0 0 1-3 2.500h-3.500a3 3 0 0 1-2.500-1.300L5.400 15.200c-1-1.700 1-3 2.200-1.700z%22/%3E%3C/svg%3E")}
+.tb[data-i=gun]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23fff%22 d=%22M2 7h19v4h-9l-1 3H7.500L6 20H2l2-9H2z%22/%3E%3C/svg%3E")}
+.tb[data-i=map]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14%22/%3E%3C/svg%3E")}
+.tb[data-i=radio]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cg fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 18V5l11-2v13%22/%3E%3Ccircle cx=%226.500%22 cy=%2218%22 r=%222.500%22/%3E%3Ccircle cx=%2217.500%22 cy=%2216%22 r=%222.500%22/%3E%3C/g%3E%3C/svg%3E")}
+.tb[data-i=snow]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2214%22 cy=%2211%22 r=%227%22 fill=%22%23fff%22/%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M2 9h2.500M2 13h2.500M4 17h3%22/%3E%3C/svg%3E")}
+.tb[data-i=horn]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M4 10v4h3l7 5V5l-7 5zM18 9a4 4 0 0 1 0 6%22/%3E%3C/svg%3E")}
+.tb[data-i=cam]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cg fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 8h4l2-3h6l2 3h4v11H3z%22/%3E%3Ccircle cx=%2212%22 cy=%2213%22 r=%223.500%22/%3E%3C/g%3E%3C/svg%3E")}
+.tb[data-i=phone]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M8.500 2.500h7a1.500 1.500 0 0 1 1.500 1.500v16a1.500 1.500 0 0 1-1.500 1.500h-7A1.500 1.500 0 0 1 7 20V4a1.500 1.500 0 0 1 1.500-1.500zM11 18.500h2%22/%3E%3C/svg%3E")}
+.tb[data-i=pause]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23fff%22 d=%22M6 4h4v16H6zM14 4h4v16h-4z%22/%3E%3C/svg%3E")}
+.tb[data-i=nitro]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23fff%22 d=%22M13 2L5 14h6l-1 8 9-13h-6z%22/%3E%3C/svg%3E")}
+/* ===== HUD ===== */
+canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+.out{text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 10px rgba(0,0,0,.45)}
+#hud{position:fixed;inset:0;pointer-events:none;display:none}
+body.menu #hud{z-index:70}body.menu #hud>*:not(#toast){visibility:hidden}body.menu #netBadge,body.menu #nitroBar,body.menu #vTalk{visibility:hidden}
+/* tabule vpravo nahoře */
+#tr{position:absolute;top:var(--m);right:var(--sr);display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+#board{display:flex;align-items:center;height:40px;background:var(--pane);border-radius:4px;font:600 20px/1 var(--f);font-variant-numeric:tabular-nums;white-space:nowrap}
+#board>div{padding:0 13px}#board>div+div{border-left:1px solid var(--line)}
+#money{font-weight:800;font-size:24px}
+#job{font:600 15px/1.2 var(--f);color:var(--paper);text-align:right;max-width:330px;background:var(--pane);border-radius:4px;padding:4px 10px}#job:empty{display:none}
+#stars{font:800 15px/1 var(--f);letter-spacing:.06em;background:var(--red);color:rgba(255,255,255,.42);border-radius:4px;padding:6px 9px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);margin-top:2px;text-shadow:none}
+#stars:empty{display:none}#stars{color:#fff}#stars svg.i{opacity:.32;width:17px;height:17px;margin-left:1px}#stars b svg.i{opacity:1}
+#stars.flash b{animation:fl .8s steps(2) infinite}@keyframes fl{50%{opacity:.25}}
+#weapon,#speed{background:var(--pane);border-radius:4px;padding:8px 13px}
+#weapon{position:absolute;right:var(--sr);bottom:var(--m);font:600 20px/1 var(--f);letter-spacing:.03em}#ammo{font-weight:800;font-size:28px;font-variant-numeric:tabular-nums;margin-left:4px}
+#speed{position:absolute;right:var(--sr);bottom:var(--m);text-align:right;font:800 54px/.85 var(--f);font-variant-numeric:tabular-nums;display:none}#speed small{font:600 18px/1 var(--f);margin-left:5px}
+/* mapa a dva teploměry (zdraví, vesta) */
+#mmw{position:absolute;left:var(--sl);bottom:var(--m);width:var(--mw);height:var(--mh)}
+#mm{display:block;width:100%;height:100%;border-radius:4px;background:#d9cfb4;box-shadow:0 0 0 2px var(--paper),0 0 0 3px rgba(20,17,15,.7),0 2px 8px rgba(0,0,0,.4)}
+.bar{position:absolute;left:calc(100% + 11px);top:-2px;bottom:-2px;width:14px;background:rgba(20,17,15,.8);border-radius:7px;padding:3px;box-shadow:0 0 0 1px rgba(244,239,228,.45);display:flex;align-items:flex-end;overflow:hidden}
+#arb{left:calc(100% + 31px)}.bar i{display:block;width:100%;border-radius:4px}
+#hpb i{background:#d5503d}#arb i{background:#7fa9dd}#hpb.low{animation:lo 1s steps(2) infinite}@keyframes lo{50%{box-shadow:0 0 0 2px #fff}}
+#area{position:absolute;left:var(--sl);bottom:calc(var(--m) + var(--mh) + 13px);padding:8px 14px 9px;max-width:330px;opacity:0;transition:opacity .5s}
+#aname{font:600 14px/1.1 var(--f);letter-spacing:.05em}#street{font:800 24px/1.05 var(--f)}#aname:empty,#street:empty{display:none}
+/* sdělení uprostřed */
+#tc{position:absolute;top:var(--m);left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+body.touch:not(.phone) #tc{top:84px}
+#timer{font:800 34px/1 var(--f);font-variant-numeric:tabular-nums;background:var(--pane);border-radius:4px;padding:5px 14px 6px;display:none}
+#obj{position:fixed;left:50%;bottom:var(--m);transform:translateX(-50%);width:max-content;max-width:min(620px,42vw);text-align:center;font:600 21px/1.25 var(--f);background:var(--pane);border-radius:4px;padding:8px 16px}
+#obj:empty{display:none}#obj em{color:var(--y);font-style:normal;font-weight:800}
+#radio{text-align:center;font:800 22px/1.2 var(--f);opacity:0;transition:opacity .5s;background:var(--pane);border-radius:4px;padding:6px 14px}
+#radio small{display:block;font:500 16px/1.2 var(--f)}
+#toast{position:absolute;top:calc(var(--m) + 26px);left:var(--sl);max-width:380px;background:rgba(20,17,15,.84);border-radius:4px;padding:11px 15px;font:500 18px/1.32 var(--f);color:#e6dfd1;display:none}
+#toast b{color:#fff}
+body.menu #toast{position:fixed;left:var(--sl);top:auto;bottom:var(--m);border:1px solid var(--line);background:var(--ink)}
+#hint{position:absolute;left:50%;bottom:calc(var(--m) + 80px);transform:translateX(-50%);font:600 20px/1.3 var(--f);background:var(--pane);padding:7px 14px;border-radius:4px;display:none;white-space:nowrap}
+body.touch #hint kbd{display:none}body.touch #speed,body.touch #weapon{bottom:auto;top:126px}#hud:has(#msg[style*="opacity: 1"]) #tc{opacity:0}body.touch:not(.phone) #msg{padding-top:14vh}
+#cross{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;display:none}
+#cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px rgba(0,0,0,.9)}
+#cross:before{left:10px;top:0;width:2px;height:22px}#cross:after{top:10px;left:0;height:2px;width:22px}
+/* velké oznámení: list ze starého vysvědčení */
+#msg{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;padding:17vh 16px 0;opacity:0;transition:opacity .4s;text-shadow:none;--c:#e08a78}
+#msg.ok{--c:var(--y)}
+#msg span{display:block;text-align:center;font:800 clamp(34px,4.6vw,60px)/1.05 var(--f);letter-spacing:.05em;color:var(--paper);background:rgba(20,17,15,.86);padding:20px 44px 18px;max-width:min(860px,92vw);border-radius:4px;box-shadow:inset 0 0 0 6px rgba(20,17,15,.86),inset 0 0 0 7px var(--c)}
+#msg span:empty{display:none}
+#msg small{display:block;font:italic 400 clamp(17px,1.7vw,22px)/1.35 var(--dip);letter-spacing:0;color:#e6dfd1;margin-top:9px;padding-top:9px;border-top:1px solid var(--c)}
+#dmg{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 160px 40px rgba(200,0,0,.0);transition:box-shadow .3s}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .8s}
+/* plovoucí odznaky online hry */
+#netBadge,#vTalk,#jailBadge,#taghud,#rchud,#cwhud{position:fixed;pointer-events:none;font:600 17px/1.2 var(--f);color:var(--paper)}
+#netBadge{left:var(--sl);top:var(--m);font-size:14px;line-height:1.1;background:var(--pane);border-radius:4px;padding:3px 9px;z-index:5;max-width:330px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#vTalk,#jailBadge,#taghud,#rchud,#cwhud{left:50%;transform:translateX(-50%);background:var(--pane);border-radius:4px;padding:6px 14px;display:none;z-index:6;text-align:center;white-space:nowrap}
+#vTalk{top:64px;z-index:9;font-size:15px}#jailBadge{top:110px;z-index:9;font-weight:800}#jailBadge span{font-weight:500;font-size:15px}
+#taghud{bottom:96px}#taghud.it{background:var(--red)}
+#rchud,#cwhud{bottom:96px;align-items:center;gap:12px}#rchud button,#cwhud button{pointer-events:auto;touch-action:none}
+#nitroBar{position:fixed;right:var(--sr);bottom:calc(var(--m) + 72px);width:120px;height:8px;border-radius:4px;background:var(--pane);box-shadow:0 0 0 1px rgba(244,239,228,.4);display:none;z-index:5;overflow:hidden}#nitroBar div{height:100%;background:#7fa9dd}
+/* ===== obrazovky ===== */
+.ov{position:fixed;inset:0;z-index:10;background:rgba(16,13,11,.8);display:none;align-items:center;justify-content:center;gap:20px;padding:20px}
+#rpUI,#netUI{z-index:61}
+.side{display:flex;flex-direction:column;width:100%;max-width:560px;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);background:var(--panel);border-radius:6px;box-shadow:0 0 0 1px var(--line),0 10px 40px rgba(0,0,0,.5);padding:20px 0 0;font-size:18px}
+.side h2,#profile h2,.profov h2{align-self:flex-start;flex:none;margin:0 150px 14px 22px;padding:9px 18px 10px;font:800 27px/1.05 var(--f);letter-spacing:.05em}
+.side h2 svg.i{margin-right:.15em}
+.bd{overflow-y:auto;min-height:0;padding:0 22px 22px;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
+.ov .side *,#profile *{touch-action:pan-y}#mapov #mapwrap,#mapov #mapwrap *{touch-action:none}
+.side p{margin:0 0 12px;color:#ddd5c7}.side p b{color:#fff}.side small{color:var(--dim)}
+.side ol{margin:0 0 14px;padding-left:22px}.side li{margin-bottom:8px;color:#ddd5c7}.side li b{color:#fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+#xClose{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:1000;display:none;background:var(--ink);border-color:rgba(244,239,228,.5);color:var(--paper);font-size:17px;padding:8px 14px}
+/* nabídky: řádky jako v jízdním řádu */
+.shopit{position:relative;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:56px;padding:6px 6px 6px 14px;margin:0 0 6px;border-radius:4px;background:var(--row);font:600 19px/1.25 var(--f)}
+.shopit>span:last-child{display:flex;align-items:center;gap:12px;flex:none}.shopit>span:last-child b{white-space:nowrap;font-size:20px}
+.shopit small{display:block;font-weight:500;font-size:16px}.shopit button{font-size:16px;padding:8px 14px;background:rgba(244,239,228,.07);border-color:rgba(244,239,228,.34);color:var(--paper)}
+.shopit button:hover{background:var(--y);border-color:var(--y);color:var(--ink);filter:none}
+.shopit.no>span:first-child{opacity:.6}.kasa{margin:14px 0 0!important}
+/* zkušební kabinka: nabídka vlevo, postava vpravo je vidět */
+.ov.fit{justify-content:flex-start;background:linear-gradient(90deg,rgba(16,13,11,.86) 0,rgba(16,13,11,.7) 44%,rgba(16,13,11,0) 62%)}.fit .side{width:min(560px,55vw)}body.phone .ov.fit .side{max-width:58vw;flex:none;width:58vw}
+/* telefon: vyjede vpravo dole, za ním je vidět hra */
+.ov.tel{background:none;align-items:flex-end;justify-content:flex-end;padding:0 26px 14px}
+.tel .side{position:relative;flex:none;width:372px;max-width:100%;height:min(730px,calc(100dvh - 28px));max-height:none;padding:0 0 4px;border:9px solid #0c0d10;border-radius:46px;background:linear-gradient(170deg,#1d3a63 0,#16253f 45%,#0f1526 100%);box-shadow:0 0 0 2px #4b5058,0 18px 50px rgba(0,0,0,.6);overflow:hidden}
+.tel.up .side{animation:telup .38s cubic-bezier(.2,.85,.3,1.06)}@keyframes telup{from{transform:translateY(108%) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.tel.up .side{animation:none}}
+.tst,#telN,#telHome{display:none}
+.tel .tst{display:flex;flex:none;justify-content:space-between;align-items:center;height:36px;padding:4px 24px 0;font:600 16px/1 var(--f);position:relative}.tst:after{content:"";position:absolute;left:50%;top:8px;width:74px;height:20px;margin-left:-37px;border-radius:10px;background:#0c0d10}.tst svg{display:block;height:13px;width:auto}
+.tel .side h2{margin:4px 16px 10px;padding:0;background:none;box-shadow:none;font-size:24px;align-self:stretch}.tel.home .side h2,.tel.home #shopSub{display:none}
+.tel .bd{flex:1;display:flex;flex-direction:column;padding:0 14px;overflow-y:auto}.tel #shopList{flex:1 0 auto}.tel #shopSub:empty{display:none}
+.tel .btns{position:sticky;bottom:0;flex:none;flex-wrap:nowrap;justify-content:center;margin:10px -14px 0;padding:8px 14px 8px;background:#0f1526}.tel .btns button{flex:1;min-height:44px;font-size:16px;border-radius:22px;background:rgba(255,255,255,.12);border-color:transparent;color:#fff}.tel #telHome{display:inline-flex}.tel.home #telHome{display:none}
+.tel .shopit{display:block;min-height:0;margin:0 0 8px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.09);font-size:18px}.tel .shopit>span:last-child{margin-top:8px;justify-content:flex-end}.tel .shopit button{border-radius:18px;background:rgba(255,255,255,.14);border-color:transparent;color:#fff}.tel .shopit button:hover{background:var(--y);color:var(--ink)}.tel .kasa{margin:10px 0 0!important}
+.twd{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px;padding:12px 16px;margin:6px 0 2px;border-radius:18px;background:rgba(255,255,255,.1)}.twd b{grid-row:1/3;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}.twd span{font-size:16px;line-height:1.2;color:#dbe4f3}.twd em{font-style:normal;font-weight:800;font-size:18px;color:var(--y)}
+.tel h4{margin:12px 4px 6px;font:600 15px/1 var(--f);color:#b9c6de}.tgr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 4px}
+.tel button.tap{position:relative;display:flex;flex-direction:column;gap:5px;min-height:76px;padding:4px 0;border:0;background:none;color:#fff;font:600 14px/1.05 var(--f);letter-spacing:0}.tap i{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 2px 5px rgba(0,0,0,.35)}.tap i svg.i{width:28px;height:28px;color:#fff;margin:0}.tap.no i{filter:grayscale(1);opacity:.45}.tap.no span{opacity:.6}.tap span{white-space:nowrap}
+.tap u{position:absolute;top:0;left:calc(50% + 14px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#d5402b;font:800 14px/19px var(--f);text-decoration:none}
+.tel #telN{position:absolute;left:14px;right:14px;top:44px;z-index:3;padding:10px 14px;border-radius:14px;background:#f4efe4;color:#14110f;font:600 16px/1.25 var(--f);box-shadow:0 4px 14px rgba(0,0,0,.5)}
+/* nápověda kláves (jen počítač) */
+#keys{position:absolute;right:var(--sr);bottom:calc(var(--m) + 84px);display:flex;flex-direction:column;align-items:flex-end;gap:4px;background:var(--pane);border-radius:4px;padding:9px 11px;font:600 16px/1.3 var(--f);color:#e6dfd1}#keys>b{align-self:stretch;font-size:15px;color:var(--y);text-align:right}#keys div{display:flex;gap:8px;align-items:center}body.touch #keys{display:none!important}@media (max-height:480px),(max-width:640px){#keys{display:none!important}}@media (max-height:620px){#keys{font-size:14px;gap:2px;padding:6px 8px}}
+/* mapa */
+#mapwrap{position:relative;flex:none}#mapTaxi{width:100%;margin:2px 0 10px}#mapTaxi.off{opacity:.55}
+#bigmap{display:block;width:min(calc(100vh - 40px),60vw);height:min(calc(100vh - 40px),60vw);border-radius:4px;box-shadow:0 0 0 2px var(--paper);cursor:crosshair;background:#d9cfb4}
+#mzoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px}#mzoom button{width:48px;height:48px;font-size:28px;padding:0;background:var(--ink);border-color:rgba(244,239,228,.5);color:var(--paper)}
+#mapov .side{max-width:380px}
+#mapLeg{display:flex;flex-direction:column;gap:4px;margin:0 0 12px}
+.mleg{justify-content:flex-start;text-align:left;gap:12px;padding:6px 10px;width:100%;border-color:transparent!important;font-size:18px;letter-spacing:0}
+.dot{width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 2px #f4efe4;flex:none;display:grid;place-items:center;font:800 16px var(--f)}
+/* pauza, role, zkoušení */
+#pause .side{max-width:900px}#pause .bd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 28px;align-items:start}
+#pause .btns{display:grid;grid-template-columns:1fr 1fr;margin:0;grid-row:1/3}#pause .btns .main{grid-column:1/-1}#pause .btns button:not(.main){font-size:17px;padding:8px 10px}
+.stat{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding:5px 0}#stats p{margin:12px 0 0;font-size:16px;color:var(--dim)}
+#lastErr{font-size:13px;color:var(--bad);word-break:break-word}
+#roles .side{max-width:1080px}#roles .btns{position:sticky;bottom:-22px;margin:0 -22px -22px;padding:12px 22px 16px;background:var(--panel);border-top:1px solid var(--line)}
+#roleList{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:0 0 14px}
+.rc{border-radius:4px;background:var(--row);box-shadow:inset 0 0 0 1px var(--line);padding:12px 14px;cursor:pointer;font-size:16px;line-height:1.3;color:#ddd5c7}
+.rc:hover{background:rgba(244,239,228,.12)}.rc.sel{background:rgba(250,196,28,.1);box-shadow:inset 0 0 0 2px var(--y)}
+.rc b{color:#fff}.rc .rt{display:block;font:800 22px/1.1 var(--f);color:#fff;letter-spacing:.03em;margin-bottom:4px}.rc i{display:block;font-style:normal;color:var(--g);font-weight:600;margin-top:6px}.rc.off{opacity:.45;pointer-events:none}
+#lookRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}#roleOk{min-width:200px}
+.fac{width:100%;justify-content:flex-start;gap:12px;margin:0 0 8px;text-align:left}.fac.sel{background:rgba(250,196,28,.1);border:2px solid var(--y);color:var(--paper)}.fac b{flex:0 0 34%}
+#quizQ{font:600 24px/1.3 var(--f);margin:0 0 14px}#quizA button{width:100%;justify-content:flex-start;text-align:left;margin:0 0 8px;font-size:20px}
+.note{font-size:14px;line-height:1.45;color:var(--dim)}.note b{color:var(--paper)}
+/* profil a nabídka záloh */
+#profile,.profov{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(16,13,11,.86)}
+#profile .in,.profov .in{display:flex;flex-direction:column;align-items:flex-start;background:var(--panel);box-shadow:0 0 0 1px var(--line);border-radius:6px;padding:20px 22px;width:min(560px,94vw);max-height:94vh;overflow:auto;font-size:17px}
+#profile .in>*,.profov .in>*{width:100%;flex:none}#profile .in>h2,.profov .in>h2{width:auto;margin:0 0 14px}#profile .in>button,.profov .in>button{width:auto;margin:0 0 8px}
+#profile h3{margin:14px 0 4px;font:800 20px var(--f)}#profile summary{cursor:pointer;padding:10px 0}.xfrow{display:flex;gap:8px;align-items:center}.xfrow input{flex:1;margin:0;font-weight:800;font-size:22px;letter-spacing:4px;text-transform:uppercase;text-align:center}
+#netUI .xfrow{margin:10px 0}#netInfo{min-height:20px;color:var(--g)!important}#netUI .btns button{flex:1}
+.xfcode{font:800 44px var(--f);letter-spacing:10px;color:var(--y);text-align:center;margin:6px 0;user-select:all;-webkit-user-select:all}.xfask{border:1px solid var(--y);border-radius:4px;padding:12px;margin:8px 0;line-height:1.6}#profile textarea{height:70px;font:500 13px monospace}#profile small,.profov small{color:var(--dim)}#profMsg{color:var(--g);min-height:20px}
+#titl{position:fixed;inset:0;z-index:90;background:#0b0a09;color:var(--paper);overflow:hidden;text-align:center;font:500 19px/1.5 var(--f)}#titl.st{overflow:auto;-webkit-overflow-scrolling:touch}#titl.st,#titl.st *{touch-action:pan-y}
+#titl .ob{max-width:640px;margin:0 auto;padding:0 20px}#titl.st .ob{padding:34px 20px 90px}#titl.ro .ob{animation:titro 60s linear both}@keyframes titro{from{transform:translateY(var(--h,100vh))}to{transform:translateY(-100%)}}
+#titl h1{font:800 64px/1 var(--f);letter-spacing:.04em;margin:0 0 6px}#titl h2{font:800 34px/1.2 var(--f);margin:44px 0 24px}#titl.st h2{margin:0 0 18px}#titl h3{font:800 17px/1.2 var(--f);letter-spacing:.14em;color:var(--y);margin:46px 0 8px}#titl p{margin:0 0 6px}#titl.st p{margin:0 0 14px}#titl .ma{font-size:15px;opacity:.75;margin-top:40px}#titl .na{color:var(--y)}
+#titX{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:2}
+/* editor budov */
+#editp{position:fixed;right:16px;top:150px;width:300px;z-index:8;display:none;background:var(--panel);box-shadow:0 0 0 1px var(--line);border-radius:6px;padding:14px}
+#editp h3{display:inline-block;margin:0 0 8px;padding:6px 12px;font:800 20px var(--f)}#editp .row{margin:10px 0 4px;color:var(--dim);font-size:15px}
+#editp .sw{display:inline-block;width:34px;height:34px;border:1px solid var(--line);border-radius:4px;margin:2px;cursor:pointer}#editp .sw.on{outline:3px solid #fff}
+#editp button{font-size:16px;padding:7px 12px;margin:3px 3px 0 0}#editp button.on{background:#fff;color:#000}#editp .num{display:inline-block;min-width:40px;text-align:center;font:800 26px var(--f)}
+#editp textarea{height:90px;font:12px monospace}
+body.editing #cross{display:block!important;opacity:1!important}
+body.touch #editp{top:auto;bottom:12px;left:50%;transform:translateX(-50%);right:auto;width:min(560px,92vw);max-height:46vh;overflow:auto}
+/* ===== titul ===== */
+#start{position:fixed;inset:0;display:flex;padding:28px max(4vw,28px);overflow:auto;background:linear-gradient(90deg,rgba(20,17,15,.94) 0,rgba(20,17,15,.88) max(38%,600px),rgba(20,17,15,0) max(72%,900px))}
+#start .in{width:100%;max-width:520px;margin:auto 0;display:flex;flex-direction:column;align-items:flex-start}
+#logo{position:relative;margin:0 0 18px;padding:15px 34px 17px;border-radius:9px;font:800 92px/.84 var(--f);letter-spacing:.05em;text-align:center;box-shadow:inset 0 0 0 5px var(--blue),inset 0 0 0 8px rgba(255,255,255,.92),0 3px 14px rgba(0,0,0,.5)}
+#logo:before,#logo:after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:#c9cdd2;box-shadow:0 1px 1px rgba(0,0,0,.6)}#logo:before{left:16px}#logo:after{right:16px}
+#logo span{display:block;font-size:24px;line-height:1;font-weight:600;letter-spacing:.1em;margin-top:13px}
+#start p{margin:0 0 18px;font-size:18px;line-height:1.42;color:#e6dfd1}
+#start .btns{margin:0 0 14px;width:100%}#start #play{flex:1 0 100%;min-height:62px;font-size:30px;letter-spacing:.06em}#start .btns button:not(#play){flex:1 1 auto;font-size:18px}
+#start,#start *{touch-action:pan-y}#start .nof{margin:0 0 12px}
+#hraci{margin:0 0 14px;font-weight:600;color:var(--paper)}
+.ctr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 18px;width:100%;margin:0 0 14px;font:500 16px/1.35 var(--f);color:#ddd5c7}.ctr div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ctr .k{background:none;box-shadow:inset 0 0 0 1px rgba(244,239,228,.5);color:var(--paper)}
+body.touch #start .ctr{display:none}
+#loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;background:var(--ink);font:800 30px/1.2 var(--f);letter-spacing:.05em;color:var(--paper);text-align:center;z-index:9;padding:20px}
+#loading small{display:block;font:italic 400 18px var(--dip);letter-spacing:0;color:var(--dim);margin-top:8px}
+#rotate{position:fixed;inset:0;z-index:2000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--ink);text-align:center;padding:24px;font:500 20px var(--f)}
+#rotate b{font-size:25px;padding:11px 20px;letter-spacing:.04em}#rotate svg.i{width:70px;height:70px;stroke-width:1.2;animation:rot 1.8s ease-in-out infinite}
+@keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait){body.phone #rotate{display:flex}}
+@media (max-height:860px){body:not(.phone) #start{padding-top:18px;padding-bottom:18px}body:not(.phone) #logo{font-size:72px;margin-bottom:14px;padding:13px 32px 15px}body:not(.phone) #logo span{font-size:19px;margin-top:10px}body:not(.phone) #start p{font-size:17px;margin-bottom:13px}body:not(.phone) #start .note{font-size:13px}body:not(.phone) #start .nof{margin-bottom:9px}#hraci{margin-bottom:9px}}
+@media (max-width:900px){#pause .bd{grid-template-columns:minmax(0,1fr)}#pause .btns{grid-row:auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+/* ===== telefon na šířku ===== */
+body.phone .tb{width:54px;height:54px}body.phone .tb.big{width:70px;height:70px}body.phone .tb.sm{width:44px;height:44px}
+body.phone .tb[data-i]{font-size:10px;padding-bottom:6px}body.phone .tb.big[data-i]{font-size:12px}body.phone .tb.sm[data-i]{font-size:9.5px;padding-bottom:4px}.tb.sm[data-i=pause]{font-size:0!important}
+body.phone #tbFire{right:78px!important;bottom:12px!important}
+body.phone #tbJump{right:12px!important;bottom:16px!important}
+body.phone #tbAim{right:12px!important;bottom:80px!important}
+body.phone #tbTalk{right:84px!important;bottom:92px!important}
+body.phone #tbCar{right:158px!important;bottom:14px!important}
+body.phone #tbWeap{right:14px!important;top:auto!important;bottom:144px!important}
+body.phone #tbNitro{right:154px!important;top:auto!important;bottom:84px!important}
+body.phone #tbMap,body.phone #tbRadio,body.phone #tbPause,body.phone #tbHorn,body.phone #tbCam,body.phone #tbPhone{top:6px!important;right:auto!important;margin:0!important}
+body.phone #tbMap{left:calc(50% - 142px)!important}body.phone #tbRadio{left:calc(50% - 94px)!important}body.phone #tbPause{left:calc(50% - 46px)!important}body.phone #tbHorn{left:calc(50% + 2px)!important}body.phone #tbCam{left:calc(50% + 50px)!important}body.phone #tbPhone{left:calc(50% + 98px)!important}
+.tb[data-i=gas]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M5 13l7-7 7 7M5 20l7-7 7 7%22/%3E%3C/svg%3E")}
+.tb[data-i=stop]{--ic:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M5 11l7 7 7-7M5 5h14%22/%3E%3C/svg%3E")}
+/* v autě: velké pedály vpravo dole, ostatní tlačítka kolem nich */
+#tbGas,#tbBrk{display:none}body.drv #tbGas,body.drv #tbBrk{display:grid}body.drv #tbTalk{display:none}
+body.drv #tbGas{right:22px;bottom:34px;width:118px;height:118px;font-size:17px;padding-bottom:18px;background-color:rgba(31,99,55,.8)}body.drv #tbBrk{right:154px;bottom:34px;width:94px;height:94px;font-size:15px;padding-bottom:13px;background-color:rgba(122,40,28,.8)}
+body.drv #tbJump{right:164px!important;bottom:142px!important}body.drv #tbCar{right:264px!important;bottom:40px!important}body.drv #tbFire{right:33px!important;bottom:166px!important}body.drv #tbAim{right:252px!important;bottom:142px!important}
+body.phone.drv #tbGas{right:12px;bottom:10px;width:92px;height:92px;font-size:13px;padding-bottom:13px}body.phone.drv #tbBrk{right:112px;bottom:10px;width:74px;height:74px;font-size:12px;padding-bottom:9px}
+body.phone.drv #tbJump{right:122px!important;bottom:92px!important}body.phone.drv #tbCar{right:196px!important;bottom:12px!important}body.phone.drv #tbFire{right:23px!important;bottom:110px!important}body.phone.drv #tbAim{right:184px!important;bottom:76px!important}body.phone.drv #tbWeap{right:104px!important;bottom:154px!important}body.phone.drv #tbNitro{right:36px!important;bottom:188px!important}
+#bigmap{touch-action:none}
+body.phone #tbase{width:112px;height:112px;margin:-56px 0 0 -56px}body.phone #tknob{width:48px;height:48px;margin:-24px 0 0 -24px}
+body.phone #tr{gap:3px}body.phone #board{height:26px;font-size:14px}body.phone #board>div{padding:0 6px}body.phone #money{font-size:15.5px}
+body.phone #job{font-size:12.5px;line-height:1.15;max-width:170px;padding:3px 7px}body.phone #stars{font-size:12px;padding:4px 6px}body.phone #stars svg.i{width:13px;height:13px}
+body.phone #weapon{bottom:auto;top:104px;font-size:13px;background:var(--pane);border-radius:4px;padding:4px 8px}body.phone #ammo{font-size:18px}
+body.phone #speed{bottom:auto;top:84px;font-size:28px;padding:4px 8px}body.phone #speed small{font-size:13px;margin-left:3px}
+body.phone .bar{width:9px;padding:2px;left:calc(100% + 7px)}body.phone #arb{left:calc(100% + 20px)}
+body.phone #area{padding:5px 10px 6px;max-width:190px;bottom:calc(var(--m) + var(--mh) + 9px)}body.phone #aname{font-size:12px}body.phone #street{font-size:15.5px}
+body.phone #tc{top:55px;gap:4px;left:28vw;right:26vw}
+body.phone #obj{position:static;transform:none;max-width:100%;font-size:14.5px;line-height:1.2;padding:4px 10px}
+body.phone #timer{font-size:21px;padding:3px 10px}body.phone #radio{font-size:15px;padding:3px 10px;white-space:nowrap}body.phone #radio small{display:inline;font-size:13px;margin-left:6px}
+body.phone #netBadge{font-size:11px;max-width:27vw;top:5px;padding:2px 7px}
+body.phone #toast{top:26px;max-width:min(290px,27vw);padding:7px 10px;font-size:13px;line-height:1.25}
+body.phone.menu #toast{left:50%;right:auto;top:8px;bottom:auto;transform:translateX(-50%);max-width:36vw}
+body.phone #hint{font-size:14px;bottom:10px;padding:5px 10px;max-width:250px;white-space:normal;text-align:center}
+body.phone #msg{padding-top:54px}body.phone #msg span{font-size:min(30px,4.2vw);padding:14px 20px 12px;max-width:43vw;background:rgba(20,17,15,.95)}body.phone #msg small{font-size:15px;margin-top:5px;padding-top:6px}
+body.phone #vTalk{top:88px;font-size:12px;padding:3px 8px}body.phone #jailBadge{top:58px;font-size:14px}body.phone #taghud{font-size:14px;bottom:44px;padding:4px 10px}
+body.phone #rchud,body.phone #cwhud{font-size:14px;bottom:auto;top:118px;padding:4px 8px;gap:8px}body.phone #rchud.run,body.phone #cwhud.run{top:102px;padding:3px 10px}
+body.phone #nitroBar{top:112px;bottom:auto;width:70px;height:6px}
+body.phone .ov{padding:6px max(6px,env(safe-area-inset-right)) 6px max(6px,env(safe-area-inset-left));gap:8px;align-items:stretch}
+body.phone .side{max-width:none;max-height:none;padding-top:8px;font-size:15.5px;border-radius:5px}
+body.phone .side h2,body.phone #profile h2{margin:0 130px 9px 12px;padding:9px 14px;font-size:20px}body.phone .bd{padding:0 12px 12px;flex:1}
+body.phone #xClose{top:14px;right:calc(max(6px,env(safe-area-inset-right)) + 8px);font-size:15px;min-height:44px;padding:6px 12px}body.phone .side h2{min-height:38px}
+body.phone button{font-size:16px;padding:8px 12px}body.phone button.main{font-size:19px;min-height:48px}
+body.phone .shopit{font-size:16px;min-height:52px;padding:4px 4px 4px 12px}body.phone .shopit small{font-size:13.5px;line-height:1.2}body.phone .shopit>span:last-child b{font-size:17px}body.phone .shopit button{font-size:14px}
+body.phone .ov.tel{align-items:flex-end;padding:0 max(10px,env(safe-area-inset-right)) 4px}body.phone .tel .side{width:318px;height:calc(100dvh - 8px);border-width:6px;border-radius:30px;padding:0 0 2px;font-size:15px}body.phone .tst{height:28px;padding:2px 18px 0}body.phone .tst:after{top:5px;height:15px;width:58px;margin-left:-29px}body.phone .tel .side h2{margin:2px 14px 6px;padding:0;min-height:0;font-size:19px}body.phone .tel .bd{padding:0 10px}body.phone .tel .btns{margin:6px -10px 0;padding:5px 10px}body.phone .twd{padding:7px 12px}body.phone .twd b{font-size:32px}body.phone .twd span{font-size:14px}body.phone .twd em{font-size:15px}body.phone .tel button.tap{min-height:66px;padding:2px 0;font-size:13px}body.phone .tap i{width:44px;height:44px;border-radius:13px}body.phone .tel .shopit{padding:8px 11px;min-height:0}
+body.phone #bigmap{width:min(calc(100vh - 16px),52vw);height:min(calc(100vh - 16px),52vw)}body.phone #mapwrap{align-self:center}body.phone #mapov .side{flex:1 1 200px;width:auto}
+body.phone #pause .bd{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4px 16px}body.phone #pause .btns{gap:7px;grid-row:1/3}body.phone #pause .btns button:not(.main){font-size:14.5px}body.phone .stat{padding:3px 0}
+body.phone #roles .btns{bottom:-12px;margin:0 -12px -12px;padding:8px 12px}
+body.phone #start{padding:12px max(18px,env(safe-area-inset-left));background:linear-gradient(90deg,rgba(20,17,15,.94) 0,rgba(20,17,15,.88) 68%,rgba(20,17,15,.1) 98%)}body.phone #start .in{max-width:min(470px,66vw)}
+body.phone #logo{font-size:44px;padding:11px 26px 12px;margin-bottom:10px;border-radius:7px;box-shadow:inset 0 0 0 3px var(--blue),inset 0 0 0 5px rgba(255,255,255,.92),0 2px 10px rgba(0,0,0,.5)}body.phone #logo span{font-size:13px;margin-top:7px}body.phone #logo:before,body.phone #logo:after{width:5px;height:5px}body.phone #logo:before{left:11px}body.phone #logo:after{right:11px}
+body.phone #start p{font-size:14.5px;order:3;margin:4px 0 10px}body.phone #start .btns{gap:7px;margin-bottom:8px}body.phone #start #play{min-height:50px;font-size:23px}body.phone #start .btns button:not(#play){font-size:13.5px;letter-spacing:.01em;padding:6px 8px}body.phone #hraci{order:2;margin-bottom:4px;font-size:15px}body.phone #start .note{order:4;font-size:13px}body.phone #start .nof{order:2;margin-bottom:8px}
+/* foto režim */
+#foto{display:none;position:fixed;inset:0;z-index:60}body.foto #foto{display:block}body.foto>*:not(canvas):not(#foto):not(script):not(style){visibility:hidden!important}
+#fotoDrag,#fotoTint,#fotoFlash{position:absolute;inset:0}#fotoDrag{touch-action:none;cursor:grab}#fotoTint,#fotoFlash{pointer-events:none}#fotoFlash{background:#fff;opacity:0}
+#fotoBar{position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 max(10px,env(safe-area-inset-left))}
+#fotoBar button{font-size:16px;padding:10px 14px;min-width:44px}#fotoBar button.alt{background:rgba(20,17,15,.82)}
+#fotoTask,#fotoMsg{position:absolute;left:50%;transform:translateX(-50%);background:rgba(20,17,15,.82);font:600 16px/1.3 var(--f);padding:8px 14px;border-radius:4px;pointer-events:none;text-align:center;max-width:92vw}
+#fotoTask{top:max(12px,env(safe-area-inset-top))}#fotoTask.ok{background:rgba(30,86,48,.92)}#fotoMsg{top:calc(max(14px,env(safe-area-inset-top)) + 44px);opacity:0;transition:opacity .3s}
+</style>
+</head>
+<body>
+<div id="loading">NAČÍTÁM DVŮR KRÁLOVÉ…<small id="lmsg">stavím ulice a domy</small></div>
+<canvas id="gl"></canvas>
+<div id="dmg"></div>
+<div id="foto"><div id="fotoTint"></div><div id="fotoDrag"></div><div id="fotoFlash"></div><div id="fotoTask"></div><div id="fotoMsg"></div><div id="fotoBar"><button id="fotoPose" class="alt"></button><button id="fotoFil" class="alt"></button><button id="fotoOut" class="alt" aria-label="Oddálit">−</button><button id="fotoIn" class="alt" aria-label="Přiblížit">+</button><button id="fotoSave"><svg class="i" aria-hidden="true"><use href="#i-cam"/></svg> VYFOTIT</button><button id="fotoEnd" class="alt"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg> ZPĚT</button></div></div>
+<div id="hud">
+  <div id="tr"><div id="board"><div id="clock">12:00</div><div id="money">0 Kč</div><div id="gems">0</div></div><div id="job"></div><div id="stars"></div></div>
+  <div id="weapon"><span id="wicon">PĚSTI</span><span id="ammo"></span></div>
+  <div id="mmw"><canvas id="mm" width="440" height="352"></canvas><div class="bar" id="hpb"><i></i></div><div class="bar" id="arb"><i></i></div></div>
+  <div id="area"><div id="aname"></div><div id="street"></div></div>
+  <div id="speed"><span id="kmh">0</span><small>km/h</small></div>
+  <div id="tc"><div id="timer"></div><div id="obj"></div><div id="radio"><span id="rname"></span><small id="rsub"></small></div></div>
+  <div id="toast"></div>
+  <div id="cross"></div>
+  <div id="hint"></div>
+  <div id="keys" style="display:none"></div>
+  <div id="msg" class="out"><span id="msgt"></span></div>
+</div>
+<div id="rotate"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><b>OTOČ TELEFON NA ŠÍŘKU</b><span>DKNL City se hraje s telefonem otočeným na šířku.</span></div>
+<div id="touch">
+  <div id="tlook"></div>
+  <div id="tstick"><div id="tbase"><div id="tknob"></div></div></div>
+  <div class="tb big" id="tbFire" data-i="fire" style="right:118px;bottom:40px">STŘÍLET</div>
+  <div class="tb" id="tbAim" data-i="aim" style="right:22px;bottom:150px">MÍŘIT</div>
+  <div class="tb" id="tbJump" data-i="jump" style="right:22px;bottom:50px">SKOK</div>
+  <div class="tb" id="tbCar" data-i="car" style="right:230px;bottom:40px">AUTO</div>
+  <div class="tb" id="tbGas" data-i="gas">PLYN</div>
+  <div class="tb" id="tbBrk" data-i="stop">BRZDA</div>
+  <div class="tb" id="tbTalk" data-i="talk" style="right:118px;bottom:150px">MLUVIT</div>
+  <div class="tb sm" id="tbWeap" data-i="gun" style="right:22px;top:200px">ZBRAŇ</div>
+  <div class="tb sm" id="tbMap" data-i="map" style="right:22px;top:270px">MAPA</div>
+  <div class="tb sm" id="tbRadio" data-i="radio" style="right:90px;top:270px">RÁDIO</div>
+  <div class="tb sm" id="tbVoice" style="left:50%;margin-left:-32px;top:auto;bottom:14px;display:none;background:rgba(43,122,69,.8)"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></div>
+  <div class="tb sm" id="tbNitro" data-i="nitro" style="right:158px;top:200px;display:none;">NITRO</div>
+  <div class="tb sm" id="tbHorn" data-i="horn" style="right:90px;top:200px">TÚÚ</div>
+  <div class="tb sm" id="tbCam" data-i="cam" style="right:158px;top:270px">KAMERA</div>
+  <div class="tb sm" id="tbPhone" data-i="phone" style="right:226px;top:270px">TEL</div>
+  <div class="tb sm" id="tbPause" data-i="pause" style="left:calc(50% - 29px);top:12px">II</div>
+</div>
+<div id="shop" class="ov">
+  <div class="side">
+    <div class="tst"><span id="telT"></span><svg viewBox="0 0 46 13" fill="#fff" aria-hidden="true"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><path d="M25 1.5h16a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H25a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zm0 1.5v7h16V3zM26.200 4.200h10v4.600h-10zM44 4.500h1.500v4H44z" fill-rule="evenodd"/></svg></div>
+    <div id="telN" role="status"></div>
+    <h2 id="shopTitle">PAŠERÁK</h2>
+    <div class="bd">
+    <p id="shopSub">„Nic jsi neviděl, jasný? Hotovost předem.“</p>
+    <div id="shopList"></div>
+    <div class="btns"><button id="telHome">DOMŮ</button><button id="shopClose">ODEJÍT</button></div>
+    </div>
+  </div>
+</div>
+<div id="editp">
+  <h3>EDITOR BUDOV</h3>
+  <div id="edName">Zamiř na budovu (křížek uprostřed) a ťukni na VYBRAT.</div>
+  <button id="edPick">VYBRAT BUDOVU (B)</button>
+  <div id="edCtl" style="display:none">
+    <div class="row">Počet pater</div><button id="edLm">−</button><span class="num" id="edL">1</span><button id="edLp">+</button>
+    <div class="row">Barva fasády</div><div id="edCol"></div>
+    <div class="row">Střecha</div><button data-r="0" class="edR">ROVNÁ</button><button data-r="1" class="edR">SEDLOVÁ</button><button data-r="2" class="edR">VALBOVÁ</button>
+    <div class="row">Barva střechy</div><div id="edRcol"></div>
+    <div style="margin-top:12px"><button id="edApply">ULOŽIT A PŘESTAVĚT</button><button id="edReset" class="alt">PŮVODNÍ</button></div>
+  </div>
+  <div style="margin-top:12px"><button id="edExport" class="alt">KÓD PRO CLAUDA</button><button id="edClose" class="alt">ZAVŘÍT</button></div>
+  <textarea id="edCode" style="display:none" readonly></textarea>
+</div>
+<div id="fade"></div>
+<div id="instov" class="profov"><div class="in"><h2>HRA NA PLOCHU</h2><div id="instTx"></div><button id="instX">ZAVŘÍT</button></div></div>
+<div id="profile"><div class="in">
+  <h2>PROFIL A ULOŽENÍ</h2>
+  <div id="profInfo"></div>
+  <label>Přezdívka</label><input id="profNick" maxlength="16" placeholder="např. Pepa z Podharti">
+  <h3>Přenést na jiné zařízení</h3>
+  <div><small>Obě zařízení musí být zapnutá a na internetu. Kód nikomu neposílej: kdo ho má, může si tvoji hru zkopírovat.</small></div>
+  <button id="xfSend" class="alt">UKÁZAT KÓD</button><div id="xfOut"></div>
+  <div class="xfrow"><input id="xfIn" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KÓD" aria-label="Kód z druhého zařízení"><button id="xfGo" class="alt">PŘENÉST SEM</button></div>
+  <h3>Záloha do souboru</h3>
+  <button id="profFile" class="alt">STÁHNOUT ZÁLOHU</button><button id="profFileIn" class="alt">NAHRÁT ZÁLOHU</button><input id="profPick" type="file" accept=".txt,text/plain" style="display:none">
+  <button id="profBack" class="alt">VRÁTIT PŘEDCHOZÍ HRU</button>
+  <details><summary>Dlouhý kód (bez internetu)</summary>
+  <label>Tvůj kód uložení</label><textarea id="profCode" readonly placeholder="Kód se objeví, až budeš mít uloženou hru."></textarea>
+  <button id="profCopy" class="alt">ZKOPÍROVAT KÓD</button>
+  <label>Načíst hru z kódu</label><textarea id="profIn" placeholder="Vlož kód začínající DKNL1-"></textarea>
+  <button id="profLoad" class="alt">NAČÍST</button></details>
+  <div id="profAsk"></div>
+  <div id="profMsg"></div>
+  <button id="profClose" class="alt">ZAVŘÍT</button>
+</div></div>
+<div id="start">
+  <div class="in">
+    <h1 id="logo">DKNL<span>CITY · DVŮR KRÁLOVÉ</span></h1>
+    <p>Město na Labi, safari za humny a policie, která nespí. Vyber si, kým budeš – žák (vybereš si školu), taxikář, řidič autobusu, policista, záchranář, pivovarník, kurýr nebo zločinec. Ve všední dny tě čeká škola nebo práce, a kdo nechodí, má průšvih.</p>
+    <div class="btns"><button id="play">HRÁT</button><button id="newg" class="alt" style="display:none">NOVÁ HRA</button><button id="jakBtn" class="alt">JAK HRÁT</button><button id="qual" class="alt">GRAFIKA: VYSOKÁ</button><button id="prof" class="alt"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg> PROFIL / ULOŽENÍ</button><button id="dcBtn" class="dc" title="Otevře Discord server DKNL City (Discord je od 13 let)"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg> PŘIPOJIT K DISCORDU</button><button id="inst" class="alt" style="display:none"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg> HRA NA PLOCHU</button></div>
+    <div id="hraci" style="display:none"></div>
+    <div class="ctr">
+      <div><span class="k">W A S D</span> pohyb / řízení</div><div><span class="k">MYŠ</span> rozhlížení, míření</div>
+      <div><span class="k">F</span> nastoupit / vystoupit</div><div><span class="k">LMB</span> střelba / úder</div>
+      <div><span class="k">SHIFT</span> sprint</div><div><span class="k">MEZERNÍK</span> skok / ruční brzda</div>
+      <div><span class="k">1–5</span> / kolečko zbraně</div><div><span class="k">RMB</span> přesné míření</div>
+      <div><span class="k">M</span> mapa + GPS</div><div><span class="k">T</span> telefon</div><div><span class="k">L</span> gesta a tance</div><div><span class="k">O</span> zapálit ohňostroj</div><div><span class="k">K</span> hodit sněhovou kouli</div><div><span class="k">N</span> pes: hledej! / nitro v autě</div><div><span class="k">Q</span> rádio v autě</div>
+      <div><span class="k">H</span> klakson</div><div><span class="k">C</span> kamera</div>
+      <div><span class="k">ESC</span> pauza</div><div><span class="k">E</span> rozhovor / mise</div>
+    </div>
+    <div class="note nof"><b>Hru vytvořil Josef Hrubý.</b> <a href="../o-hre/" target="_blank" rel="noopener" style="color:inherit">O hře</a> · <a href="#" id="titBtn" style="color:inherit">Titulky</a></div>
+    <div class="note nof"><b>Neoficiální hra od fanouška.</b> Není spojená s městem Dvůr Králové nad Labem, ZOO ani s žádnou firmou. Postavy, příběh, obchody, banky a značky aut jsou vymyšlené, podobnost se skutečnými lidmi nebo firmami je náhodná.</div>
+    <div class="note"><b>DKNL</b> je zkratka pro Dvůr Králové nad Labem a DKNL City je 3D hra z tohohle města. Celé město Dvůr Králové nad Labem a okolí až po Vítěznou podle skutečné mapy – přes 8 700 budov, skutečné kopce, všechny ulice, obchody, školy i ZOO. Do budov se dá vejít (<b>E</b> u dveří). Mapová data © přispěvatelé OpenStreetMap (ODbL), výšková data: Terrain Tiles (Mapzen/AWS). 3D grafika: three.js, online: PeerJS (MIT), hlasy postav jsou počítačové: <a href="https://huggingface.co/rhasspy/piper-voices" target="_blank" rel="noopener">Piper</a>, hlas jirka (CC0) a kasandra od Ondřeje Šimka (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, upraveno), 3D postavy: Quaternius, textury: ambientCG (CC0).</div>
+  </div>
+</div>
+<div id="mapov" class="ov">
+  <div id="mapwrap"><canvas id="bigmap" width="1024" height="1024"></canvas><div id="mzoom"><button id="mzin" class="alt">+</button><button id="mzout" class="alt">−</button><button id="mzclose" aria-label="Zavřít mapu"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div></div>
+  <div class="side">
+    <h2>MAPA</h2>
+    <div class="bd">
+    <p><b>KAM?</b> Ťukni na místo v seznamu (najde nejbližší) nebo na ikonku v mapě – GPS tě tam dovede <b style="color:#c9a8f0">fialovou čarou</b>. Mapu posuneš tažením, + / − přiblížíš.</p>
+    <button id="mapTaxi" class="alt">TAXI – VYBER CÍL</button>
+    <div id="mapLeg"></div>
+    <p><span class="k">M</span> zavřít</p>
+    </div>
+  </div>
+</div>
+<div id="roles" class="ov">
+  <div class="side">
+    <h2 id="rolesTitle">KÝM BUDEŠ?</h2>
+    <div class="bd">
+    <p id="rolesSub">Vyber si roli. Ve všední dny (Po–Pá) máš povinnosti – žák musí do školy, ostatní do práce. Kdo nechodí, má průšvih. Zločinec žádné povinnosti nemá, ale nikdo mu nic neplatí.</p>
+    <div id="roleList"></div>
+    <div id="lookRow"><span>Vzhled:</span><button id="lkM" class="alt">KLUK / MUŽ</button><button id="lkF" class="alt">HOLKA / ŽENA</button><button id="lkR" class="alt">JINÝ VZHLED <svg class="i" aria-hidden="true"><use href="#i-dice"/></svg></button></div>
+    <div class="btns"><button id="roleOk">ZAČÍT</button><button id="roleCancel" class="alt">ZPĚT</button></div>
+    </div>
+  </div>
+</div>
+<div id="quiz" class="ov">
+  <div class="side">
+    <h2 id="quizH">ZKOUŠENÍ</h2>
+    <div class="bd">
+    <div id="quizQ"></div>
+    <div id="quizA"></div>
+    <p class="note">Klávesy 1–3 nebo ťukni na odpověď.</p>
+    </div>
+  </div>
+</div>
+<div id="pause" class="ov">
+  <div class="side">
+    <h2>PAUZA</h2>
+    <div class="bd">
+    <div class="btns"><button id="resume" class="main">POKRAČOVAT</button><button id="pqual" class="alt">GRAFIKA</button><button id="prole" class="alt">ROLE A VZHLED</button><button id="pgig" class="alt">BRIGÁDY</button><button id="pskin" class="alt">SKINY <svg class="i" aria-hidden="true"><use href="#i-gem"/></svg></button><button id="pzk" class="alt">ŽÁKOVSKÁ</button><button id="pcar" class="alt">MOJE AUTO</button><button id="pnet" class="alt">ONLINE HRA</button><button id="pdc" class="dc" title="Otevře Discord server DKNL City (Discord je od 13 let)"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg> DISCORD</button><button id="pstuck" class="alt">ZASEKL JSEM SE</button><button id="pjak" class="alt">JAK HRÁT</button><button id="ptit" class="alt">TITULKY</button><button id="pedit" class="alt">ADMIN</button></div>
+    <div id="stats"></div>
+    </div>
+  </div>
+</div>
+<script src="../lib/three.min.js?v=r128b"></script>
+<script src="../lib/GLTFLoader.js"></script>
+<script src="../lib/SkeletonUtils.js"></script>
+<script src="../lib/CopyShader.js"></script>
+<script src="../lib/LuminosityHighPassShader.js"></script>
+<script src="../lib/EffectComposer.js"></script>
+<script src="../lib/RenderPass.js"></script>
+<script src="../lib/ShaderPass.js"></script>
+<script src="../lib/UnrealBloomPass.js"></script>
+<script src="../lib/BufferGeometryUtils.js"></script>
+<script src="../js/mapdata.js?v=202612271254"></script>
+<script src="../js/terrain.js?v=202612271254"></script>
+<script src="../js/addr.js?v=202612271254"></script>
+<script src="js/world.js?v=202612271908"></script>
+<script src="../js/phototex.js?v=202612271254"></script>
+<script src="js/build.js?v=202612271908"></script>
+<script src="js/entities.js?v=202612271908"></script>
+<script src="js/audio.js?v=202612271908"></script>
+<script src="js/interiors.js?v=202612271908"></script>
+<script src="js/game.js?v=202612271908"></script>
+</body>
+</html>
