@@ -202,6 +202,10 @@ body.touch #hint kbd{display:none}body.touch #speed,body.touch #weapon{bottom:au
 #profile h3{margin:14px 0 4px;font:800 20px var(--f)}#profile summary{cursor:pointer;padding:10px 0}.xfrow{display:flex;gap:8px;align-items:center}.xfrow input{flex:1;margin:0;font-weight:800;font-size:22px;letter-spacing:4px;text-transform:uppercase;text-align:center}
 #netUI .xfrow{margin:10px 0}#netInfo{min-height:20px;color:var(--g)!important}#netUI .btns button{flex:1}
 .xfcode{font:800 44px var(--f);letter-spacing:10px;color:var(--y);text-align:center;margin:6px 0;user-select:all;-webkit-user-select:all}.xfask{border:1px solid var(--y);border-radius:4px;padding:12px;margin:8px 0;line-height:1.6}#profile textarea{height:70px;font:500 13px monospace}#profile small,.profov small{color:var(--dim)}#profMsg{color:var(--g);min-height:20px}
+#titl{position:fixed;inset:0;z-index:90;background:#0b0a09;color:var(--paper);overflow:hidden;text-align:center;font:500 19px/1.5 var(--f)}#titl.st{overflow:auto;-webkit-overflow-scrolling:touch}#titl.st,#titl.st *{touch-action:pan-y}
+#titl .ob{max-width:640px;margin:0 auto;padding:0 20px}#titl.st .ob{padding:34px 20px 90px}#titl.ro .ob{animation:titro 60s linear both}@keyframes titro{from{transform:translateY(var(--h,100vh))}to{transform:translateY(-100%)}}
+#titl h1{font:800 64px/1 var(--f);letter-spacing:.04em;margin:0 0 6px}#titl h2{font:800 34px/1.2 var(--f);margin:44px 0 24px}#titl.st h2{margin:0 0 18px}#titl h3{font:800 17px/1.2 var(--f);letter-spacing:.14em;color:var(--y);margin:46px 0 8px}#titl p{margin:0 0 6px}#titl.st p{margin:0 0 14px}#titl .ma{font-size:15px;opacity:.75;margin-top:40px}#titl .na{color:var(--y)}
+#titX{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:2}
 /* editor budov */
 #editp{position:fixed;right:16px;top:150px;width:300px;z-index:8;display:none;background:var(--panel);box-shadow:0 0 0 1px var(--line);border-radius:6px;padding:14px}
 #editp h3{display:inline-block;margin:0 0 8px;padding:6px 12px;font:800 20px var(--f)}#editp .row{margin:10px 0 4px;color:var(--dim);font-size:15px}
@@ -380,7 +384,7 @@ body.phone #start p{font-size:14.5px;order:3;margin:4px 0 10px}body.phone #start
   <div class="in">
     <h1 id="logo">DKNL<span>CITY · DVŮR KRÁLOVÉ</span></h1>
     <p>Město na Labi, safari za humny a policie, která nespí. Vyber si, kým budeš – žák (vybereš si školu), taxikář, řidič autobusu, policista, záchranář, pivovarník, kurýr nebo zločinec. Ve všední dny tě čeká škola nebo práce, a kdo nechodí, má průšvih.</p>
-    <div class="btns"><button id="play">HRÁT</button><button id="newg" class="alt" style="display:none">NOVÁ HRA</button><button id="qual" class="alt">GRAFIKA: VYSOKÁ</button><button id="prof" class="alt"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg> PROFIL / ULOŽENÍ</button><button id="dcBtn" class="dc" title="Otevře Discord server DKNL City (Discord je od 13 let)"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg> PŘIPOJIT K DISCORDU</button><button id="inst" class="alt" style="display:none"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg> HRA NA PLOCHU</button></div>
+    <div class="btns"><button id="play">HRÁT</button><button id="newg" class="alt" style="display:none">NOVÁ HRA</button><button id="jakBtn" class="alt">JAK HRÁT</button><button id="qual" class="alt">GRAFIKA: VYSOKÁ</button><button id="prof" class="alt"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg> PROFIL / ULOŽENÍ</button><button id="dcBtn" class="dc" title="Otevře Discord server DKNL City (Discord je od 13 let)"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg> PŘIPOJIT K DISCORDU</button><button id="inst" class="alt" style="display:none"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg> HRA NA PLOCHU</button></div>
     <div id="hraci" style="display:none"></div>
     <div class="ctr">
       <div><span class="k">W A S D</span> pohyb / řízení</div><div><span class="k">MYŠ</span> rozhlížení, míření</div>
@@ -391,7 +395,7 @@ body.phone #start p{font-size:14.5px;order:3;margin:4px 0 10px}body.phone #start
       <div><span class="k">H</span> klakson</div><div><span class="k">C</span> kamera</div>
       <div><span class="k">ESC</span> pauza</div><div><span class="k">E</span> rozhovor / mise</div>
     </div>
-    <div class="note nof"><b>Hru vytvořil Josef Hrubý.</b> <a href="o-hre/" target="_blank" rel="noopener" style="color:inherit">O hře</a></div>
+    <div class="note nof"><b>Hru vytvořil Josef Hrubý.</b> <a href="o-hre/" target="_blank" rel="noopener" style="color:inherit">O hře</a> · <a href="#" id="titBtn" style="color:inherit">Titulky</a></div>
     <div class="note nof"><b>Neoficiální hra od fanouška.</b> Není spojená s městem Dvůr Králové nad Labem, ZOO ani s žádnou firmou. Postavy, příběh, obchody, banky a značky aut jsou vymyšlené, podobnost se skutečnými lidmi nebo firmami je náhodná.</div>
     <div class="note"><b>DKNL</b> je zkratka pro Dvůr Králové nad Labem a DKNL City je 3D hra z tohohle města. Celé město Dvůr Králové nad Labem a okolí až po Vítěznou podle skutečné mapy – přes 8 700 budov, skutečné kopce, všechny ulice, obchody, školy i ZOO. Do budov se dá vejít (<b>E</b> u dveří). Mapová data © přispěvatelé OpenStreetMap (ODbL), výšková data: Terrain Tiles (Mapzen/AWS). 3D grafika: three.js, online: PeerJS (MIT), hlasy postav jsou počítačové: <a href="https://huggingface.co/rhasspy/piper-voices" target="_blank" rel="noopener">Piper</a>, hlas jirka (CC0) a kasandra od Ondřeje Šimka (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, upraveno), 3D postavy: Quaternius, textury: ambientCG (CC0).</div>
   </div>
@@ -433,7 +437,7 @@ body.phone #start p{font-size:14.5px;order:3;margin:4px 0 10px}body.phone #start
   <div class="side">
     <h2>PAUZA</h2>
     <div class="bd">
-    <div class="btns"><button id="resume" class="main">POKRAČOVAT</button><button id="pqual" class="alt">GRAFIKA</button><button id="prole" class="alt">ROLE A VZHLED</button><button id="pgig" class="alt">BRIGÁDY</button><button id="pskin" class="alt">SKINY <svg class="i" aria-hidden="true"><use href="#i-gem"/></svg></button><button id="pzk" class="alt">ŽÁKOVSKÁ</button><button id="pcar" class="alt">MOJE AUTO</button><button id="pnet" class="alt">ONLINE HRA</button><button id="pdc" class="dc" title="Otevře Discord server DKNL City (Discord je od 13 let)"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg> DISCORD</button><button id="pstuck" class="alt">ZASEKL JSEM SE</button><button id="pedit" class="alt">ADMIN</button></div>
+    <div class="btns"><button id="resume" class="main">POKRAČOVAT</button><button id="pqual" class="alt">GRAFIKA</button><button id="prole" class="alt">ROLE A VZHLED</button><button id="pgig" class="alt">BRIGÁDY</button><button id="pskin" class="alt">SKINY <svg class="i" aria-hidden="true"><use href="#i-gem"/></svg></button><button id="pzk" class="alt">ŽÁKOVSKÁ</button><button id="pcar" class="alt">MOJE AUTO</button><button id="pnet" class="alt">ONLINE HRA</button><button id="pdc" class="dc" title="Otevře Discord server DKNL City (Discord je od 13 let)"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg> DISCORD</button><button id="pstuck" class="alt">ZASEKL JSEM SE</button><button id="pjak" class="alt">JAK HRÁT</button><button id="ptit" class="alt">TITULKY</button><button id="pedit" class="alt">ADMIN</button></div>
     <div id="stats"></div>
     </div>
   </div>
@@ -448,15 +452,15 @@ body.phone #start p{font-size:14.5px;order:3;margin:4px 0 10px}body.phone #start
 <script src="lib/ShaderPass.js"></script>
 <script src="lib/UnrealBloomPass.js"></script>
 <script src="lib/BufferGeometryUtils.js"></script>
-<script src="js/mapdata.js?v=202612270059"></script>
-<script src="js/terrain.js?v=202612270059"></script>
-<script src="js/addr.js?v=202612270059"></script>
-<script src="js/world.js?v=202612270059"></script>
-<script src="js/phototex.js?v=202612270059"></script>
-<script src="js/build.js?v=202612270059"></script>
-<script src="js/entities.js?v=202612270059"></script>
-<script src="js/audio.js?v=202612270059"></script>
-<script src="js/interiors.js?v=202612270059"></script>
-<script src="js/game.js?v=202612270059"></script>
+<script src="js/mapdata.js?v=202612270132"></script>
+<script src="js/terrain.js?v=202612270132"></script>
+<script src="js/addr.js?v=202612270132"></script>
+<script src="js/world.js?v=202612270132"></script>
+<script src="js/phototex.js?v=202612270132"></script>
+<script src="js/build.js?v=202612270132"></script>
+<script src="js/entities.js?v=202612270132"></script>
+<script src="js/audio.js?v=202612270132"></script>
+<script src="js/interiors.js?v=202612270132"></script>
+<script src="js/game.js?v=202612270132"></script>
 </body>
 </html>
