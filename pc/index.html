@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>DKNL City 2 – zkušební verze pro PC</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14100e;color:#f3eee6;font:18px/1.55 Bahnschrift,"Segoe UI",system-ui,sans-serif}
+header{min-height:46vh;display:flex;align-items:flex-end;background:linear-gradient(#14100e22,#14100e),url(mesto.jpg) center/cover}
+main,header>div{width:min(720px,100%);margin:0 auto;padding:20px}h1{font-size:clamp(38px,8vw,68px);line-height:1;margin:0 0 8px}h2{font-size:24px;margin:34px 0 8px}
+button{width:100%;min-height:64px;border:0;border-radius:6px;background:#ffce46;color:#1b1408;font-family:inherit;font-size:22px;font-weight:700;cursor:pointer}button:disabled{background:#5a5145;color:#d9d0c2;cursor:default}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+progress{width:100%;height:14px;margin-top:16px;accent-color:#ffce46}#stav{min-height:28px;margin:8px 0}li{margin:6px 0}small{color:#b9afa2}[hidden]{display:none}
+</style></head><body>
+<header><div><h1>DKNL CITY 2</h1><p style="margin:0">Zkušební verze pro PC, jen pro helpery.</p></div></header>
+<main>
+<button id="b">Stáhnout hru (620 MB)</button><progress id="p" max="1" value="0" hidden aria-label="Průběh stahování"></progress><p id="stav" role="status"></p>
+<h2>Jak ji zapnout</h2>
+<ol><li>Otevři tuhle stránku na počítači s Windows 10 nebo 11.</li><li>Klikni na Stáhnout hru a nech stránku otevřenou, dokud se stahování nedokončí.</li><li>Klikni na stažený ZIP pravým tlačítkem a dej Extrahovat vše.</li><li>Dvakrát klikni na DKNL-City-2.exe.</li><li>Zadej kód helpera z Discordu.</li></ol>
+<p>Kdyby Windows ukázal modré okno, že program nezná, je to tím, že je hra nová a málokdo ji zatím stáhl.</p>
+<h2>Prosba</h2><p>Hru, odkaz ani kód nikomu neposílej. Chyby piš do roomky helperů, nejlíp s fotkou.</p>
+<p><small>Autor: Josef Hrubý. Mapa © přispěvatelé OpenStreetMap. Hra běží na Godot Engine. Neoficiální hra od fanouška.</small></p>
+</main>
+<script>
+const Z='https://raw.githubusercontent.com/dfgfsfs/dknl-city/pc-test/',$=i=>document.getElementById(i),mb=n=>Math.round(n/1e6);
+const hex=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');
+let bezi=false;addEventListener('beforeunload',e=>{if(bezi)e.preventDefault()});
+async function cast(c,hotovo,celk){for(let k=0;;k++)try{const r=await fetch(Z+c[0]);if(!r.ok)throw Error('odpověď '+r.status);const R=r.body.getReader(),L=[];let n=0;for(;;){const{done,value}=await R.read();if(done)break;L.push(value);n+=value.length;$('p').value=(hotovo+n)/celk;$('stav').textContent=`Staženo ${mb(hotovo+n)} z ${mb(celk)} MB`}
+const b=new Blob(L);if(await hex(await b.arrayBuffer())!==c[2])throw Error('poškozená část');return b}catch(e){if(k>3)throw e;$('stav').textContent='Připojení vypadlo, zkouším to znovu…';await new Promise(r=>setTimeout(r,2000*(k+1)))}}
+$('b').onclick=async()=>{const b=$('b');b.disabled=true;b.textContent='Stahuju…';$('p').hidden=false;bezi=true;try{const s=await(await fetch(Z+'seznam.json')).json(),L=[];let h=0;for(const c of s.casti){L.push(await cast(c,h,s.velikost));h+=c[1]}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(L,{type:'application/zip'}));a.download=s.jmeno;document.body.append(a);a.click();window.HOTOVO=h;$('stav').textContent='Hotovo. Hra je ve složce Stažené soubory.';b.textContent='Uložit znovu';b.onclick=()=>a.click();b.disabled=false}
+catch(e){$('stav').textContent='Stahování se nepovedlo ('+e.message+'). Zkontroluj internet a zkus to znovu.';b.textContent='Zkusit znovu';b.disabled=false}bezi=false};
+if(/Android|iPhone|iPad/i.test(navigator.userAgent))$('stav').textContent='Hra běží jen na počítači s Windows. Otevři tuhle stránku tam.';
+</script></body></html>
